@@ -107,7 +107,7 @@ document.addEventListener("DOMContentLoaded", function () {
       link.rel = 'icon'; link.href = canvas.toDataURL();
       document.head.appendChild(link);
     };
-    img.src = 'assets/img/favicon.png';
+    img.src = '/assets/img/favicon.png';
   })();
 
   // ---- Global fade-in on scroll ----
