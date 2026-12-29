@@ -4,18 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Program &amp; Harga — Tutory English</title>
-<meta name="description" content="Pilihan lengkap Private Class dan Group Class IELTS di Tutory English, dengan tutor bersertifikat IELTS 8.0 dan garansi peningkatan band score pada paket tertentu.">
-<!-- SEO:start -->
-<link rel="canonical" href="https://www.tutory-english.com/programs.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Tutory English">
-<meta property="og:locale" content="id_ID">
-<meta property="og:title" content="Program &amp; Harga — Tutory English">
-<meta property="og:description" content="Pilihan lengkap Private Class dan Group Class IELTS di Tutory English, dengan tutor bersertifikat IELTS 8.0 dan garansi peningkatan band score pada paket tertentu.">
-<meta property="og:url" content="https://www.tutory-english.com/programs.html">
-<meta property="og:image" content="https://www.tutory-english.com/assets/img/blog/skor-ielts-untuk-beasiswa.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<!-- SEO:end -->
+<meta name="description" content="Pilihan lengkap Private Class dan Group Class IELTS di Tutory English, dengan tutor bersertifikat IELTS 8.0 dan garansi kenaikan skor 0.5–1.0 band pada paket tertentu.">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -325,6 +314,52 @@
     .price-card-grid-3, .price-card-grid-2 { grid-template-columns: 1fr; }
   }
 
+  /* ---- Class lists ---- */
+  .plist { margin: 12px 0 40px; border-top: 1px solid var(--line); }
+  .plist-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 14px 36px; align-items: center; padding: 22px 8px; border-bottom: 1px solid var(--line); transition: background .15s; }
+  .plist-row:hover { background: var(--bg-soft); }
+  .plist-name { font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .plist-meta { font-size: 13px; color: var(--muted-2); margin-top: 3px; }
+  .plist-feat { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .plist-feat li { font-size: 13px; color: var(--muted); position: relative; padding-left: 18px; }
+  .plist-feat li::before { content: "✓"; position: absolute; left: 0; color: var(--primary); font-weight: 700; }
+  .plist-feat-col { flex-direction: column; flex-wrap: nowrap; gap: 4px; margin-top: 8px; }
+  .plist-price { text-align: right; min-width: 150px; }
+  .plist-orig { font-size: 12px; text-decoration: line-through; color: var(--muted-2); display: block; }
+  .plist-now { font-size: 22px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+  .plist-cta { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 170px; }
+  .plist-cta .btn-dark { margin: 0; width: 100%; padding: 11px 20px; }
+  .plist-link { font-size: 12.5px; font-weight: 600; color: var(--primary); text-decoration: none; }
+  .plist-link:hover { text-decoration: underline; }
+  .plist-sub { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; padding: 4px 8px 24px; border-bottom: 1px solid var(--line); margin-top: -1px; }
+  .plist-subtitle { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: .5px; }
+  @media (max-width: 760px) {
+    .plist-row { grid-template-columns: 1fr; padding: 20px 4px; }
+    .plist-price { text-align: left; }
+    .plist-cta { align-items: stretch; }
+    .plist-sub { grid-template-columns: 1fr; }
+  }
+
+  /* Perks strip */
+  .perks { margin: 0 auto 36px; }
+  .perks-title { text-align: center; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--primary); margin-bottom: 14px; }
+  .perks-grid { display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .perks-grid.perks-3 { grid-template-columns: repeat(3,1fr); }
+  .perk { padding: 20px 20px; border-right: 1px solid var(--line); }
+  .perk:last-child { border-right: none; }
+  .perk-title { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .perk p { font-size: 13px; line-height: 1.6; color: var(--muted); margin: 0; }
+  .perks-note { font-size: 12px; color: var(--muted-2); margin: 10px 4px 0; line-height: 1.6; }
+  .group-note { font-size: 13.5px; color: var(--muted); margin: 6px 0 4px; line-height: 1.6; }
+  @media (max-width: 900px) {
+    .perks-grid, .perks-grid.perks-3 { grid-template-columns: 1fr 1fr; }
+    .perk { border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) {
+    .perks-grid, .perks-grid.perks-3 { grid-template-columns: 1fr; }
+    .perk { border-right: none; }
+  }
+
   /* Feature cards (IDP tab) */
   .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
   .feat-card { background: var(--bg-soft); border-radius: var(--radius-md); padding: 20px; border: 1px solid var(--line); }
@@ -431,7 +466,6 @@
       <li><a href="about.html">About Us</a></li>
       <li><a href="programs.html" class="active">Programs &amp; Pricing</a></li>
       <li><a href="learning-tools.html">Learning Tools</a></li>
-      <li><a href="/blog/">Blog</a></li>
       <li><a href="partnership.html">Partnership</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
@@ -480,8 +514,8 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a7a40" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
         </div>
         <div>
-          <div style="font-size:17px;font-weight:700;color:var(--ink);line-height:1.2;">Guaranteed</div>
-          <div style="font-size:12.5px;color:var(--muted-2);margin-top:2px;">Band Score*</div>
+          <div style="font-size:17px;font-weight:700;color:var(--ink);line-height:1.2;">Garansi</div>
+          <div style="font-size:12.5px;color:var(--muted-2);margin-top:2px;">Kenaikan Skor*</div>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:14px;padding:20px 22px;">
@@ -518,206 +552,135 @@
         <p style="color:var(--muted);font-size:15px;line-height:1.7;margin:0;">Kamu bisa memilih <strong>Private Class</strong> untuk bimbingan 1-on-1 yang sepenuhnya personal, atau <strong>Group Class</strong> jika ingin belajar dengan harga lebih terjangkau dan tetap mendapat feedback rutin.</p>
       </div>
 
+      <div class="perks">
+        <div class="perks-title">Yang Kamu Dapatkan di Setiap Kelas Private</div>
+        <div class="perks-grid"><div class="perk"><div class="perk-title">🕗 Jadwal Fleksibel</div><p>Pilih sesi 1 jam atau 2 jam, kapan pun yang cocok untukmu, antara pukul 08.00–21.00 WIB. Setiap sesi selesai paling lambat pukul 21.00.</p></div><div class="perk"><div class="perk-title">👩‍🏫 Tutor Dipilihkan untuk Kamu</div><p>Tidak perlu bingung memilih. Setelah jadwalmu ditentukan, tim kami mencarikan tutor yang paling cocok dengan waktu yang kamu punya.</p></div><div class="perk"><div class="perk-title">💻 Belajar Online, Materi Lengkap</div><p>Kelas berlangsung lewat Google Meet. Semua materi ada di Google Classroom, dan setiap sesi direkam, jadi bisa kamu ulang kapan saja.</p></div><div class="perk"><div class="perk-title">📈 Garansi Kenaikan Skor*</div><p>Kami tidak menjanjikan band tertentu, karena hasil tes dipengaruhi banyak hal. Yang kami jamin: skormu naik 0.5–1.0 band dari hasil pre-test. Jika belum tercapai, kamu dapat kelas tambahan gratis sesuai paket yang diambil.</p></div></div>
+        <p class="perks-note">*Garansi berupa kelas tambahan gratis dan tidak dapat diuangkan. Syarat &amp; ketentuan garansi akan dijelaskan di kelas.</p>
+      </div>
+
       <span class="prog-group-label">Private Class</span>
-      <div class="price-card-grid price-card-grid-3">
-
-        <!-- Express Coaching -->
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">Express Coaching</span>
-            <span class="price-card-price-original">Rp 1.713.000</span>
-            <div class="price-card-price-main">Rp 1.099.000</div>
-            <div class="price-card-meta">5 Jam Sesi · Jadwal fleksibel</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>Free 1x simulation test</li>
-              <li>Writing correction &amp; speaking mock + feedback</li>
-              <li>Free detailed progress report</li>
-              <li>Jadwal fleksibel</li>
-            </ul>
-            <a class="price-card-link" href="class-express-coaching.html">More About the Class →</a>
-          </div>
+      <div class="plist">
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">Express Coaching</div>
+          <div class="plist-meta">5 Jam Sesi · Jadwal fleksibel</div>
+          <ul class="plist-feat"><li>Free 1x simulation test</li><li>Writing correction &amp; speaking mock + feedback</li><li>Free detailed progress report</li><li>Jadwal fleksibel</li></ul>
         </div>
-
-        <!-- Basic Coaching -->
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">Basic Coaching</span>
-            <span class="price-card-price-original">Rp 2.099.000</span>
-            <div class="price-card-price-main">Rp 1.799.000</div>
-            <div class="price-card-meta">10 Jam Sesi · Jadwal fleksibel</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>Diagnostic test &amp; placement awal</li>
-              <li>Latihan per skill (L/R/W/S)</li>
-              <li>Writing correction &amp; speaking feedback</li>
-              <li>Progress report + study plan lanjutan</li>
-            </ul>
-            <a class="price-card-link" href="class-basic-coaching.html">More About the Class →</a>
-          </div>
+        <div class="plist-price"><span class="plist-orig">Rp 1.713.000</span><div class="plist-now">Rp 1.099.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-express-coaching.html">Detail kelas →</a>
         </div>
-
-        <!-- Intensive Coaching -->
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">⭐ Intensive Coaching — Favorit</span>
-            <span class="price-card-price-original">Rp 3.799.000</span>
-            <div class="price-card-price-main">Rp 3.199.000</div>
-            <div class="price-card-meta">20 Jam Sesi · Jadwal fleksibel</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>🏅 Band Guaranteed*</li>
-              <li>+1 band (4.0→5.0) / +0.5 band (≥5.5)*</li>
-              <li>Diagnostic test + 1 progress test</li>
-              <li>3 post-test dengan evaluasi peningkatan</li>
-              <li>Final readiness evaluation + laporan detail</li>
-            </ul>
-            <a class="price-card-link" href="class-intensive-coaching.html">More About the Class →</a>
-          </div>
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">Basic Coaching</div>
+          <div class="plist-meta">10 Jam Sesi · Jadwal fleksibel</div>
+          <ul class="plist-feat"><li>Diagnostic test &amp; placement awal</li><li>Latihan per skill (L/R/W/S)</li><li>Writing correction &amp; speaking feedback</li><li>Progress report + study plan lanjutan</li></ul>
         </div>
-
-        <!-- ELITE Coaching -->
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">ELITE Coaching · 🏅 Band Guaranteed*</span>
-            <span class="price-card-price-original">Rp 6.199.000</span>
-            <div class="price-card-price-main">Rp 5.799.000</div>
-            <div class="price-card-meta">40 Jam Sesi · Jadwal fleksibel</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>+1 band (4.0→5.0) / +0.5 band (≥5.5)*</li>
-              <li>Diagnostic test + 2 progress test</li>
-              <li>3 post-test dengan evaluasi peningkatan</li>
-              <li>Free 1x simulation test</li>
-              <li>Final readiness evaluation + laporan detail</li>
-            </ul>
-            <a class="price-card-link" href="class-elite-coaching.html">More About the Class →</a>
-          </div>
+        <div class="plist-price"><span class="plist-orig">Rp 2.099.000</span><div class="plist-now">Rp 1.799.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-basic-coaching.html">Detail kelas →</a>
         </div>
-
-        <!-- IELTS General Training -->
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">IELTS General Training</span>
-            <span class="price-card-price-original">Rp 2.400.000</span>
-            <div class="price-card-price-main">Rp 1.680.000</div>
-            <div class="price-card-meta">12 Jam Sesi · Jadwal fleksibel</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>Fokus IELTS General Training (4 skill)</li>
-              <li>English praktis untuk kerja &amp; kehidupan di luar negeri</li>
-              <li>Diagnostic test &amp; progress report</li>
-              <li>Jadwal fleksibel</li>
-            </ul>
-            <a class="price-card-link" href="class-whv.html">More About the Class →</a>
-          </div>
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">⭐ Intensive Coaching — Favorit</div>
+          <div class="plist-meta">20 Jam Sesi · Jadwal fleksibel</div>
+          <ul class="plist-feat"><li>Garansi kenaikan skor*: +1 band (4.0→5.0) / +0.5 band (≥5.5)</li><li>Diagnostic test + 1 progress test</li><li>3 post-test dengan evaluasi peningkatan</li><li>Final readiness evaluation + laporan detail</li></ul>
         </div>
-
+        <div class="plist-price"><span class="plist-orig">Rp 3.799.000</span><div class="plist-now">Rp 3.199.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-intensive-coaching.html">Detail kelas →</a>
+        </div>
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">ELITE Coaching</div>
+          <div class="plist-meta">40 Jam Sesi · Jadwal fleksibel</div>
+          <ul class="plist-feat"><li>Garansi kenaikan skor*: +1 band (4.0→5.0) / +0.5 band (≥5.5)</li><li>Diagnostic test + 2 progress test</li><li>3 post-test dengan evaluasi peningkatan</li><li>Free 1x simulation test</li><li>Final readiness evaluation + laporan detail</li></ul>
+        </div>
+        <div class="plist-price"><span class="plist-orig">Rp 6.199.000</span><div class="plist-now">Rp 5.799.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-elite-coaching.html">Detail kelas →</a>
+        </div>
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">IELTS General Training</div>
+          <div class="plist-meta">12 Jam Sesi · Jadwal fleksibel</div>
+          <ul class="plist-feat"><li>Fokus IELTS General Training (4 skill)</li><li>English praktis untuk kerja &amp; kehidupan di luar negeri</li><li>Diagnostic test &amp; progress report</li><li>Jadwal fleksibel</li></ul>
+        </div>
+        <div class="plist-price"><span class="plist-orig">Rp 2.400.000</span><div class="plist-now">Rp 1.680.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-whv.html">Detail kelas →</a>
+        </div>
+      </div>
       </div>
 
       <span class="prog-group-label" style="margin-top:16px;display:inline-block;">Group Class</span>
-      <div class="price-card-grid price-card-grid-2">
-
-        <!-- Semi Private -->
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">Semi Private Class</span>
-            <span style="display:inline-block;background:#fef2f2;color:#dc2626;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700;margin-top:8px;">⛔ Unavailable</span>
-            <span class="price-card-price-original">Rp 1.364.000</span>
-            <div class="price-card-price-main">Rp 955.000</div>
-            <div class="price-card-meta">20 Jam Sesi · Min. 3 siswa</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>Kelas kecil, lebih personal dari Group Class</li>
-              <li>Diagnostic test + feedback rutin</li>
-              <li>Free rekaman kelas</li>
-              <li>Free akses Tutory Community</li>
-            </ul>
-            <a class="price-card-link" href="class-semi-private-class.html">More About the Class →</a>
-          </div>
+      <p class="group-note">Group Class berjalan dengan jadwal batch dari Tutory. Kelas lewat Google Meet, materi di Google Classroom, dan ada rekaman setiap sesi.</p>
+      <div class="plist">
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">Semi Private Class<span style="display:inline-block;background:#fef2f2;color:#dc2626;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700;margin-left:8px;">⛔ Unavailable</span></div>
+          <div class="plist-meta">20 Jam Sesi · Min. 3 siswa</div>
+          <ul class="plist-feat"><li>Kelas kecil, lebih personal dari Group Class</li><li>Diagnostic test + feedback rutin</li><li>Free rekaman kelas</li><li>Free akses Tutory Community</li></ul>
         </div>
-
-        <!-- IELTS Beginner -->
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">IELTS All Skills — Beginner Class</span>
-            <span style="display:inline-block;background:#f1f5f9;color:#64748b;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700;margin-top:8px;">⏳ Not Available Yet</span>
-            <span class="price-card-price-original">Rp 693.000</span>
-            <div class="price-card-price-main">Rp 485.000</div>
-            <div class="price-card-meta">10 Jam Sesi · Min. 3 siswa · Cocok untuk pemula</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>Mencakup 4 skills: Listening, Reading, Writing, Speaking</li>
-              <li>Cocok untuk yang baru mulai belajar IELTS dari dasar</li>
-              <li>Free pre-test &amp; final test</li>
-            </ul>
-            <a class="price-card-link" href="class-ielts-beginner-class.html">More About the Class →</a>
-          </div>
+        <div class="plist-price"><span class="plist-orig">Rp 1.364.000</span><div class="plist-now">Rp 955.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-semi-private-class.html">Detail kelas →</a>
         </div>
-
-        <!-- Writing & Speaking -->
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">Writing &amp; Speaking Class</span>
-            <span style="display:inline-block;background:#dcfce7;color:#15803d;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700;margin-top:8px;">✅ Available</span>
-            <span class="price-card-price-original">Rp 693.000</span>
-            <div class="price-card-price-main">Rp 485.000</div>
-            <div class="price-card-meta">15 Jam Sesi · Ms. Adilla</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>Latihan terbimbing &amp; feedback personal</li>
-              <li>Free post-test IELTS (4 skills)</li>
-              <li>Free rekaman kelas</li>
-              <li>Free akses Tutory Community</li>
-            </ul>
-            <a class="price-card-link" href="class-writing-speaking-class.html">More About the Class →</a>
-          </div>
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">IELTS All Skills — Beginner Class<span style="display:inline-block;background:#f1f5f9;color:#64748b;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700;margin-left:8px;">⏳ Not Available Yet</span></div>
+          <div class="plist-meta">10 Jam Sesi · Min. 3 siswa · Cocok untuk pemula</div>
+          <ul class="plist-feat"><li>Mencakup 4 skills: Listening, Reading, Writing, Speaking</li><li>Cocok untuk yang baru mulai belajar IELTS dari dasar</li><li>Free pre-test &amp; final test</li></ul>
         </div>
-
-        <!-- Bundle -->
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">Bundle: W&amp;S + Grammar — Hemat!</span>
-            <span style="display:inline-block;background:#dcfce7;color:#15803d;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700;margin-top:8px;">✅ Available</span>
-            <span class="price-card-price-original">Rp 927.000</span>
-            <div class="price-card-price-main">Rp 649.000</div>
-            <div class="price-card-meta">22 Jam Sesi · Ms. Adilla</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>Gabungan Writing &amp; Speaking + Grammar Class</li>
-              <li>Free post-test IELTS (4 skills)</li>
-              <li>Free rekaman &amp; materi kelas</li>
-              <li>Free akses Tutory Community</li>
-            </ul>
-            <a class="price-card-link" href="class-bundle-ws-grammar.html">More About the Class →</a>
-          </div>
+        <div class="plist-price"><span class="plist-orig">Rp 693.000</span><div class="plist-now">Rp 485.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-ielts-beginner-class.html">Detail kelas →</a>
         </div>
-
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">Writing &amp; Speaking Class<span style="display:inline-block;background:#dcfce7;color:#15803d;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700;margin-left:8px;">✅ Available</span></div>
+          <div class="plist-meta">15 Jam Sesi · Selasa &amp; Kamis 19.00–21.00 · Mulai 19 Jan · Ms. Nala</div>
+          <ul class="plist-feat"><li>Latihan terbimbing &amp; feedback personal</li><li>Free post-test IELTS (4 skills)</li><li>Free rekaman kelas</li><li>Free akses Tutory Community</li></ul>
+        </div>
+        <div class="plist-price"><span class="plist-orig">Rp 693.000</span><div class="plist-now">Rp 519.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-writing-speaking-class.html">Detail kelas →</a>
+        </div>
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">Bundle: W&amp;S + Grammar — Hemat!<span style="display:inline-block;background:#dcfce7;color:#15803d;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700;margin-left:8px;">✅ Available</span></div>
+          <div class="plist-meta">22 Jam Sesi (W&amp;S 15 jam + Grammar 7 jam) · Mulai 19 Jan · Ms. Nala</div>
+          <ul class="plist-feat"><li>Gabungan Writing &amp; Speaking + Grammar Class</li><li>Free post-test IELTS (4 skills)</li><li>Free rekaman &amp; materi kelas</li><li>Free akses Tutory Community</li></ul>
+        </div>
+        <div class="plist-price"><span class="plist-orig">Rp 927.000</span><div class="plist-now">Rp 699.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-bundle-ws-grammar.html">Detail kelas →</a>
+        </div>
+      </div>
       </div>
 
       <div class="note-box">
-        <strong>⭐ Band Guarantee Class:</strong>
+        <strong>⭐ Garansi Kenaikan Skor*:</strong>
         <ul>
-          <li>Siswa dengan band awal 4.0–5.5 berhak atas peningkatan +0.5 hingga +1.0 band.</li>
-          <li>Siswa dengan band awal 6.0 ke atas berhak atas peningkatan +0.5 band.</li>
+          <li>Tidak ada garansi untuk mendapat band tertentu. Garansi hanya untuk kenaikan skor 0.5–1.0 band dari hasil pre-test.</li>
+          <li>Pre-test 4.0–5.0: kenaikan +1 band. Pre-test 5.5 ke atas: kenaikan +0.5 band.</li>
+          <li>Jika belum tercapai, kamu mendapat kelas tambahan gratis sesuai paket yang diambil (tidak dapat diuangkan). Syarat &amp; ketentuan dijelaskan di kelas.</li>
         </ul>
       </div>
 
@@ -734,124 +697,80 @@
         <p style="color:var(--muted);font-size:15px;line-height:1.7;margin:0;">Cocok untuk beasiswa <strong>Chevening</strong>, <strong>LPDP</strong>, Australia Awards, Fulbright, VLIR-UOS, atau beasiswa universitas langsung.</p>
       </div>
 
+      <div class="perks">
+        <div class="perks-title">Yang Kamu Dapatkan di Setiap Kelas Private</div>
+        <div class="perks-grid"><div class="perk"><div class="perk-title">🕗 Jadwal Fleksibel</div><p>Pilih sesi 1 jam atau 2 jam, kapan pun yang cocok untukmu, antara pukul 08.00–21.00 WIB. Setiap sesi selesai paling lambat pukul 21.00.</p></div><div class="perk"><div class="perk-title">👩‍🏫 Tutor Dipilihkan untuk Kamu</div><p>Tidak perlu bingung memilih. Setelah jadwalmu ditentukan, tim kami mencarikan tutor yang paling cocok dengan waktu yang kamu punya.</p></div><div class="perk"><div class="perk-title">💻 Belajar Online, Materi Lengkap</div><p>Kelas berlangsung lewat Google Meet. Semua materi ada di Google Classroom, dan setiap sesi direkam, jadi bisa kamu ulang kapan saja.</p></div><div class="perk"><div class="perk-title">📈 Garansi Kenaikan Skor*</div><p>Kami tidak menjanjikan band tertentu, karena hasil tes dipengaruhi banyak hal. Yang kami jamin: skormu naik 0.5–1.0 band dari hasil pre-test. Jika belum tercapai, kamu dapat kelas tambahan gratis sesuai paket yang diambil.</p></div></div>
+        <p class="perks-note">*Garansi berupa kelas tambahan gratis dan tidak dapat diuangkan. Syarat &amp; ketentuan garansi akan dijelaskan di kelas.</p>
+      </div>
+
       <!-- Super Class All-in-One -->
       <span class="prog-group-label">Full Preparation Package</span>
-      <div style="margin-top:12px;margin-bottom:40px;">
-        <div class="price-card">
-          <div class="price-card-header" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;">
-            <div>
-              <span class="price-card-badge">🌟 Scholarship Preparation 2027 — Super Class All in One</span>
-              <span class="price-card-price-original">Rp 14.599.000</span>
-              <div class="price-card-price-main">Rp 6.499.000</div>
-              <div class="price-card-meta">30 Jam IELTS · 10 Jam Scholarship Prep · Full Package · Hemat sampai 55%</div>
-            </div>
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener" style="min-width:180px;flex-shrink:0;white-space:nowrap;">Daftar Sekarang</a>
-          </div>
-          <div class="price-card-body">
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;">
-              <div style="background:#eef2ff;border-radius:10px;padding:14px;">
-                <div style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">IELTS Preparation</div>
-                <ul class="price-features" style="margin:0;">
-                  <li>30 jam intensive class (4 skill)</li>
+      <div class="plist">
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">🌟 Scholarship Preparation 2027 — Super Class All in One</div>
+          <div class="plist-meta">30 Jam IELTS · 10 Jam Scholarship Prep · Full Package · Hemat sampai 55%</div>
+        </div>
+        <div class="plist-price"><span class="plist-orig">Rp 14.599.000</span><div class="plist-now">Rp 6.499.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-scholarship-2027.html">Lihat Detail Program &amp; Silabus →</a>
+        </div>
+      </div>
+      <div class="plist-sub"><div><div class="plist-subtitle">IELTS Preparation</div><ul class="plist-feat plist-feat-col"><li>30 jam intensive class (4 skill)</li>
                   <li>3x Full IELTS Mock Test</li>
                   <li>Personalized feedback setiap sesi</li>
                   <li>Study plan sesuai target band</li>
-                  <li>Free materi &amp; recording kelas</li>
-                </ul>
-              </div>
-              <div style="background:#eef2ff;border-radius:10px;padding:14px;">
-                <div style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Scholarship Prep</div>
-                <ul class="price-features" style="margin:0;">
-                  <li>5 jam Essay Preparation</li>
+                  <li>Free materi &amp; recording kelas</li></ul></div><div><div class="plist-subtitle">Scholarship Prep</div><ul class="plist-feat plist-feat-col"><li>5 jam Essay Preparation</li>
                   <li>5 jam Interview Preparation*</li>
                   <li>Personal statement review</li>
                   <li>Application strategy</li>
-                  <li>*bisa disesuaikan per request</li>
-                </ul>
-              </div>
-              <div style="background:#eef2ff;border-radius:10px;padding:14px;">
-                <div style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">University &amp; Visa</div>
-                <ul class="price-features" style="margin:0;">
-                  <li>University application guidance</li>
+                  <li>*bisa disesuaikan per request</li></ul></div><div><div class="plist-subtitle">University &amp; Visa</div><ul class="plist-feat plist-feat-col"><li>University application guidance</li>
                   <li>Document preparation</li>
                   <li>Statement of Purpose</li>
                   <li>Visa document checklist</li>
-                  <li>Application timeline</li>
-                </ul>
-              </div>
-            </div>
-            <a class="price-card-link" href="class-scholarship-2027.html">Lihat Detail Program &amp; Silabus →</a>
-          </div>
-        </div>
+                  <li>Application timeline</li></ul></div></div>
       </div>
 
       <!-- Program Scholarship -->
       <span class="prog-group-label">Program Scholarship</span>
-      <div class="price-card-grid price-card-grid-3">
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">Basic Class</span>
-            <span class="price-card-price-original">Rp 3.550.600</span>
-            <div class="price-card-price-main">Rp 2.699.000</div>
-            <div class="price-card-meta">15 Jam IELTS · 1 Meeting Scholarship</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>Kelas IELTS privat 15 jam (4 skill)</li>
-              <li>1x sesi scholarship preparation (essay consultation)</li>
-              <li>Free 1x pre test, 1x final test, 1 post test</li>
-              <li>Writing correction &amp; speaking mock with feedback</li>
-              <li>Free detailed progress report</li>
-              <li>Flexible time arrangement</li>
-            </ul>
-            <a class="price-card-link" href="class-ielts-scholarship-non-chevening.html">More About the Class →</a>
-          </div>
+      <div class="plist">
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">Basic Class</div>
+          <div class="plist-meta">15 Jam IELTS · 1 Meeting Scholarship</div>
+          <ul class="plist-feat"><li>Kelas IELTS privat 15 jam (4 skill)</li><li>1x sesi scholarship preparation (essay consultation)</li><li>Free 1x pre test, 1x final test, 1 post test</li><li>Writing correction &amp; speaking mock with feedback</li><li>Free detailed progress report</li><li>Flexible time arrangement</li></ul>
         </div>
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">Exclusive Class · Paling Populer</span>
-            <span class="price-card-price-original">Rp 4.450.600</span>
-            <div class="price-card-price-main">Rp 3.380.000</div>
-            <div class="price-card-meta">15 Jam IELTS · 5 Meeting Scholarship</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>Kelas IELTS privat 15 jam (4 skill)</li>
-              <li>5x sesi scholarship preparation (draft, revisi, finalisasi)</li>
-              <li>Free 1x pre test, 1x final test, 1 post test</li>
-              <li>Writing correction &amp; speaking mock with feedback</li>
-              <li>Free detailed progress report</li>
-              <li>Flexible time arrangement</li>
-            </ul>
-            <a class="price-card-link" href="class-ielts-scholarship-non-chevening.html">More About the Class →</a>
-          </div>
+        <div class="plist-price"><span class="plist-orig">Rp 3.550.600</span><div class="plist-now">Rp 2.699.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-ielts-scholarship-non-chevening.html">Detail kelas →</a>
         </div>
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">VIP Class</span>
-            <span class="price-card-price-original">Rp 5.350.600</span>
-            <div class="price-card-price-main">Rp 4.150.000</div>
-            <div class="price-card-meta">15 Jam IELTS · 10 Meeting Scholarship</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>Kelas IELTS privat (4 skill)</li>
-              <li>10x sesi scholarship preparation (pendampingan intensif essay)</li>
-              <li>Free 1x pre test, 1x final test, 1 post test</li>
-              <li>Writing correction &amp; speaking mock with feedback</li>
-              <li>Free detailed progress report</li>
-              <li>Flexible time arrangement</li>
-            </ul>
-            <a class="price-card-link" href="class-ielts-scholarship-non-chevening.html">More About the Class →</a>
-          </div>
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">Exclusive Class · Paling Populer</div>
+          <div class="plist-meta">15 Jam IELTS · 5 Meeting Scholarship</div>
+          <ul class="plist-feat"><li>Kelas IELTS privat 15 jam (4 skill)</li><li>5x sesi scholarship preparation (draft, revisi, finalisasi)</li><li>Free 1x pre test, 1x final test, 1 post test</li><li>Writing correction &amp; speaking mock with feedback</li><li>Free detailed progress report</li><li>Flexible time arrangement</li></ul>
         </div>
-
+        <div class="plist-price"><span class="plist-orig">Rp 4.450.600</span><div class="plist-now">Rp 3.380.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-ielts-scholarship-non-chevening.html">Detail kelas →</a>
+        </div>
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">VIP Class</div>
+          <div class="plist-meta">15 Jam IELTS · 10 Meeting Scholarship</div>
+          <ul class="plist-feat"><li>Kelas IELTS privat (4 skill)</li><li>10x sesi scholarship preparation (pendampingan intensif essay)</li><li>Free 1x pre test, 1x final test, 1 post test</li><li>Writing correction &amp; speaking mock with feedback</li><li>Free detailed progress report</li><li>Flexible time arrangement</li></ul>
+        </div>
+        <div class="plist-price"><span class="plist-orig">Rp 5.350.600</span><div class="plist-now">Rp 4.150.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-ielts-scholarship-non-chevening.html">Detail kelas →</a>
+        </div>
+      </div>
       </div>
 
       <!-- Essay & Interview -->
@@ -859,58 +778,43 @@
       <div style="max-width:760px;margin:8px auto 20px;text-align:center;">
         <p style="color:var(--muted);font-size:14.5px;line-height:1.7;margin:0;">Bimbingan personal one-on-one untuk memperkuat aplikasi beasiswamu — dari review essay, personal statement, hingga latihan mock interview.</p>
       </div>
-      <div class="price-card-grid price-card-grid-3">
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">Single Session</span>
-            <div class="price-card-price-main" style="margin-top:14px;">Rp 200.000</div>
-            <div class="price-card-meta">1 Jam · Private Mentoring</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>1 jam private mentoring bersama tutor</li>
-              <li>Pilih fokus: Essay Review atau Mock Interview</li>
-              <li>Feedback langsung dan terstruktur</li>
-            </ul>
-          </div>
+      <div class="plist">
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">Single Session</div>
+          <div class="plist-meta">1 Jam · Private Mentoring</div>
+          <ul class="plist-feat"><li>1 jam private mentoring bersama tutor</li><li>Pilih fokus: Essay Review atau Mock Interview</li><li>Feedback langsung dan terstruktur</li></ul>
         </div>
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">Standard Package · Paling Populer</span>
-            <div class="price-card-price-main" style="margin-top:14px;">Rp 985.000</div>
-            <div class="price-card-meta">5 Jam · Essay &amp; Interview</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>5 jam private mentoring fleksibel</li>
-              <li>Bisa kombinasi essay review + mock interview</li>
-              <li>Jadwal fleksibel sesuai ketersediaanmu</li>
-              <li>Feedback terstruktur di setiap sesi</li>
-            </ul>
-          </div>
+        <div class="plist-price"><div class="plist-now">Rp 200.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          
         </div>
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">Intensive Package</span>
-            <div class="price-card-price-main" style="margin-top:14px;">Rp 1.800.000</div>
-            <div class="price-card-meta">10 Jam · Comprehensive Coaching</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>10 jam private mentoring komprehensif</li>
-              <li>Essay guidance dari draft awal hingga finalisasi</li>
-              <li>Interview coaching intensif dengan simulasi</li>
-              <li>Jadwal fleksibel sesuai ketersediaanmu</li>
-            </ul>
-          </div>
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">Standard Package · Paling Populer</div>
+          <div class="plist-meta">5 Jam · Essay &amp; Interview</div>
+          <ul class="plist-feat"><li>5 jam private mentoring fleksibel</li><li>Bisa kombinasi essay review + mock interview</li><li>Jadwal fleksibel sesuai ketersediaanmu</li><li>Feedback terstruktur di setiap sesi</li></ul>
         </div>
-
+        <div class="plist-price"><div class="plist-now">Rp 985.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          
+        </div>
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">Intensive Package</div>
+          <div class="plist-meta">10 Jam · Comprehensive Coaching</div>
+          <ul class="plist-feat"><li>10 jam private mentoring komprehensif</li><li>Essay guidance dari draft awal hingga finalisasi</li><li>Interview coaching intensif dengan simulasi</li><li>Jadwal fleksibel sesuai ketersediaanmu</li></ul>
+        </div>
+        <div class="plist-price"><div class="plist-now">Rp 1.800.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          
+        </div>
+      </div>
       </div>
     </div><!-- /tab-scholarship -->
 
@@ -925,63 +829,50 @@
         <p style="color:var(--muted);font-size:15px;line-height:1.7;margin:0;">Cocok untuk kamu yang ingin <strong>lancar berkomunikasi dalam bahasa Inggris</strong>, baik untuk percakapan sehari-hari, kebutuhan kerja, maupun meningkatkan kepercayaan diri saat berbicara dengan orang asing.</p>
       </div>
 
+      <div class="perks">
+        <div class="perks-title">Yang Kamu Dapatkan di Setiap Kelas Private</div>
+        <div class="perks-grid perks-3"><div class="perk"><div class="perk-title">🕗 Jadwal Fleksibel</div><p>Pilih sesi 1 jam atau 2 jam, kapan pun yang cocok untukmu, antara pukul 08.00–21.00 WIB. Setiap sesi selesai paling lambat pukul 21.00.</p></div><div class="perk"><div class="perk-title">👩‍🏫 Tutor Dipilihkan untuk Kamu</div><p>Tidak perlu bingung memilih. Setelah jadwalmu ditentukan, tim kami mencarikan tutor yang paling cocok dengan waktu yang kamu punya.</p></div><div class="perk"><div class="perk-title">💻 Belajar Online, Materi Lengkap</div><p>Kelas berlangsung lewat Google Meet. Semua materi ada di Google Classroom, dan setiap sesi direkam, jadi bisa kamu ulang kapan saja.</p></div></div>
+        
+      </div>
+
       <span class="prog-group-label">General English Private Class</span>
-      <div class="price-card-grid price-card-grid-3">
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">General English</span>
-            <div class="price-card-price-main" style="margin-top:14px;">Rp 3.299.000<span style="font-size:14px;font-weight:500;"> /orang</span></div>
-            <div class="price-card-meta">20 Jam Sesi · Untuk 1–2 Orang</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>Fokus pada 4 skill dasar: grammar, vocabulary, listening &amp; speaking</li>
-              <li>Cocok untuk pemula hingga level menengah</li>
-              <li>Materi disesuaikan kebutuhan harian/akademik</li>
-              <li>Free detailed progress report</li>
-            </ul>
-            <a class="price-card-link" href="class-general-english.html">More About the Class →</a>
-          </div>
+      <div class="plist">
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">General English</div>
+          <div class="plist-meta">20 Jam Sesi · Untuk 1–2 Orang</div>
+          <ul class="plist-feat"><li>Fokus pada 4 skill dasar: grammar, vocabulary, listening &amp; speaking</li><li>Cocok untuk pemula hingga level menengah</li><li>Materi disesuaikan kebutuhan harian/akademik</li><li>Free detailed progress report</li></ul>
         </div>
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">Conversation English</span>
-            <div class="price-card-price-main" style="margin-top:14px;">Rp 1.899.000<span style="font-size:14px;font-weight:500;"> /orang</span></div>
-            <div class="price-card-meta">15 Jam Sesi · Untuk 1–2 Orang</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>Fokus melatih speaking &amp; fluency lewat percakapan nyata</li>
-              <li>Latihan interaktif dengan tutor, bukan hafalan teori</li>
-              <li>Cocok untuk interview, traveling, atau networking</li>
-              <li>Feedback pronunciation &amp; confidence building</li>
-            </ul>
-            <a class="price-card-link" href="class-conversation-english.html">More About the Class →</a>
-          </div>
+        <div class="plist-price"><div class="plist-now">Rp 3.299.000<span style="font-size:14px;font-weight:500;"> /orang</span></div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-general-english.html">Detail kelas →</a>
         </div>
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">Business English</span>
-            <div class="price-card-price-main" style="margin-top:14px;">Rp 1.899.000<span style="font-size:14px;font-weight:500;"> /orang</span></div>
-            <div class="price-card-meta">15 Jam Sesi · Untuk 1–2 Orang</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>Fokus komunikasi profesional: email, presentasi &amp; meeting</li>
-              <li>Studi kasus &amp; roleplay sesuai kebutuhan industri</li>
-              <li>Cocok untuk profesional dan karyawan korporat</li>
-              <li>Feedback personal dari tutor</li>
-            </ul>
-            <a class="price-card-link" href="class-business-english.html">More About the Class →</a>
-          </div>
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">Conversation English</div>
+          <div class="plist-meta">15 Jam Sesi · Untuk 1–2 Orang</div>
+          <ul class="plist-feat"><li>Fokus melatih speaking &amp; fluency lewat percakapan nyata</li><li>Latihan interaktif dengan tutor, bukan hafalan teori</li><li>Cocok untuk interview, traveling, atau networking</li><li>Feedback pronunciation &amp; confidence building</li></ul>
         </div>
-
+        <div class="plist-price"><div class="plist-now">Rp 1.899.000<span style="font-size:14px;font-weight:500;"> /orang</span></div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-conversation-english.html">Detail kelas →</a>
+        </div>
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">Business English</div>
+          <div class="plist-meta">15 Jam Sesi · Untuk 1–2 Orang</div>
+          <ul class="plist-feat"><li>Fokus komunikasi profesional: email, presentasi &amp; meeting</li><li>Studi kasus &amp; roleplay sesuai kebutuhan industri</li><li>Cocok untuk profesional dan karyawan korporat</li><li>Feedback personal dari tutor</li></ul>
+        </div>
+        <div class="plist-price"><div class="plist-now">Rp 1.899.000<span style="font-size:14px;font-weight:500;"> /orang</span></div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-business-english.html">Detail kelas →</a>
+        </div>
+      </div>
       </div>
       <div class="note-box">
         <strong>Catatan:</strong>
@@ -1013,72 +904,62 @@
         <p style="margin:8px 0 0;">Bekerja sama dengan IDP IELTS, kami memfasilitasi proses registrasi tes IELTS agar lebih mudah dan terjangkau.</p>
       </div>
 
+      <div class="perks">
+        <div class="perks-title">Yang Kamu Dapatkan di Setiap Kelas Private</div>
+        <div class="perks-grid perks-3"><div class="perk"><div class="perk-title">🕗 Jadwal Fleksibel</div><p>Pilih sesi 1 jam atau 2 jam, kapan pun yang cocok untukmu, antara pukul 08.00–21.00 WIB. Setiap sesi selesai paling lambat pukul 21.00.</p></div><div class="perk"><div class="perk-title">👩‍🏫 Tutor Dipilihkan untuk Kamu</div><p>Tidak perlu bingung memilih. Setelah jadwalmu ditentukan, tim kami mencarikan tutor yang paling cocok dengan waktu yang kamu punya.</p></div><div class="perk"><div class="perk-title">💻 Belajar Online, Materi Lengkap</div><p>Kelas berlangsung lewat Google Meet. Semua materi ada di Google Classroom, dan setiap sesi direkam, jadi bisa kamu ulang kapan saja.</p></div></div>
+        
+      </div>
+
       <span class="prog-group-label">Pilih Paket</span>
-      <div class="price-card-grid price-card-grid-3" style="grid-template-columns:repeat(2,1fr);">
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">IELTS by IDP</span>
-            <div class="price-card-price-main" style="margin-top:14px;">Rp 3.490.000</div>
-            <div class="price-card-meta">Official Test</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>Registrasi resmi tes IELTS lewat IDP</li>
-              <li>Hasil resmi diakui untuk visa, studi &amp; kerja</li>
-            </ul>
-          </div>
+      <div class="plist">
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">IELTS by IDP</div>
+          <div class="plist-meta">Official Test</div>
+          <ul class="plist-feat"><li>Registrasi resmi tes IELTS lewat IDP</li><li>Hasil resmi diakui untuk visa, studi &amp; kerja</li></ul>
         </div>
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">Prep Class + IELTS by IDP · ⭐ Populer</span>
-            <div class="price-card-price-main" style="margin-top:14px;">Rp 4.190.000</div>
-            <div class="price-card-meta">5 Jam Prep + Official Test</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>5 jam preparation class privat</li>
-              <li>Registrasi resmi tes IELTS lewat IDP</li>
-              <li>Hasil resmi diakui untuk visa, studi &amp; kerja</li>
-            </ul>
-          </div>
+        <div class="plist-price"><div class="plist-now">Rp 3.490.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          
         </div>
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">Prep Class + IELTS by IDP</span>
-            <div class="price-card-price-main" style="margin-top:14px;">Rp 5.599.000</div>
-            <div class="price-card-meta">10 Jam Prep + Official Test</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>10 jam preparation class privat</li>
-              <li>Registrasi resmi tes IELTS lewat IDP</li>
-              <li>Hasil resmi diakui untuk visa, studi &amp; kerja</li>
-            </ul>
-          </div>
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">Prep Class + IELTS by IDP · ⭐ Populer</div>
+          <div class="plist-meta">5 Jam Prep + Official Test</div>
+          <ul class="plist-feat"><li>5 jam preparation class privat</li><li>Registrasi resmi tes IELTS lewat IDP</li><li>Hasil resmi diakui untuk visa, studi &amp; kerja</li></ul>
         </div>
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">Prep Class + IELTS by IDP</span>
-            <div class="price-card-price-main" style="margin-top:14px;">Rp 6.890.000</div>
-            <div class="price-card-meta">20 Jam Prep + Official Test</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>20 jam preparation class privat</li>
-              <li>Registrasi resmi tes IELTS lewat IDP</li>
-              <li>Hasil resmi diakui untuk visa, studi &amp; kerja</li>
-            </ul>
-          </div>
+        <div class="plist-price"><div class="plist-now">Rp 4.190.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          
         </div>
-
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">Prep Class + IELTS by IDP</div>
+          <div class="plist-meta">10 Jam Prep + Official Test</div>
+          <ul class="plist-feat"><li>10 jam preparation class privat</li><li>Registrasi resmi tes IELTS lewat IDP</li><li>Hasil resmi diakui untuk visa, studi &amp; kerja</li></ul>
+        </div>
+        <div class="plist-price"><div class="plist-now">Rp 5.599.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          
+        </div>
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">Prep Class + IELTS by IDP</div>
+          <div class="plist-meta">20 Jam Prep + Official Test</div>
+          <ul class="plist-feat"><li>20 jam preparation class privat</li><li>Registrasi resmi tes IELTS lewat IDP</li><li>Hasil resmi diakui untuk visa, studi &amp; kerja</li></ul>
+        </div>
+        <div class="plist-price"><div class="plist-now">Rp 6.890.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          
+        </div>
+      </div>
       </div>
     </div><!-- /tab-official-test -->
 
@@ -1090,82 +971,66 @@
       <h3 style="text-align:center;margin-bottom:12px;">TOEFL Preparation Class</h3>
       <p style="text-align:center;color:var(--muted-2);max-width:640px;margin:0 auto 36px;font-size:14.5px;">Persiapan efektif untuk TOEFL iBT &amp; TOEFL ITP dengan metode terstruktur, pre-test, dan progress test untuk memastikan peningkatan skor.</p>
 
+      <div class="perks">
+        <div class="perks-title">Yang Kamu Dapatkan di Setiap Kelas Private</div>
+        <div class="perks-grid perks-3"><div class="perk"><div class="perk-title">🕗 Jadwal Fleksibel</div><p>Pilih sesi 1 jam atau 2 jam, kapan pun yang cocok untukmu, antara pukul 08.00–21.00 WIB. Setiap sesi selesai paling lambat pukul 21.00.</p></div><div class="perk"><div class="perk-title">👩‍🏫 Tutor Dipilihkan untuk Kamu</div><p>Tidak perlu bingung memilih. Setelah jadwalmu ditentukan, tim kami mencarikan tutor yang paling cocok dengan waktu yang kamu punya.</p></div><div class="perk"><div class="perk-title">💻 Belajar Online, Materi Lengkap</div><p>Kelas berlangsung lewat Google Meet. Semua materi ada di Google Classroom, dan setiap sesi direkam, jadi bisa kamu ulang kapan saja.</p></div></div>
+        
+      </div>
+
       <span class="prog-group-label">TOEFL iBT</span>
-      <div class="price-card-grid price-card-grid-3" style="grid-template-columns:repeat(2,1fr);margin-bottom:32px;">
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">TOEFL iBT</span>
-            <div class="price-card-price-main" style="margin-top:14px;">Rp 2.990.000</div>
-            <div class="price-card-meta">20 Hours</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>20 jam sesi persiapan TOEFL iBT</li>
-              <li>Pre-test &amp; progress test</li>
-              <li>Latihan Reading, Listening, Writing &amp; Speaking</li>
-            </ul>
-            <a class="more-link" href="class-toefl.html">More About the Class →</a>
-          </div>
+      <div class="plist">
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">TOEFL iBT</div>
+          <div class="plist-meta">20 Hours</div>
+          <ul class="plist-feat"><li>20 jam sesi persiapan TOEFL iBT</li><li>Pre-test &amp; progress test</li><li>Latihan Reading, Listening, Writing &amp; Speaking</li></ul>
         </div>
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">TOEFL iBT</span>
-            <div class="price-card-price-main" style="margin-top:14px;">Rp 5.199.000</div>
-            <div class="price-card-meta">40 Hours</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>40 jam sesi persiapan TOEFL iBT</li>
-              <li>Pre-test &amp; progress test</li>
-              <li>Latihan intensif semua skill TOEFL</li>
-            </ul>
-            <a class="more-link" href="class-toefl.html">More About the Class →</a>
-          </div>
+        <div class="plist-price"><div class="plist-now">Rp 2.990.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-toefl.html">Detail kelas →</a>
         </div>
-
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">TOEFL iBT</div>
+          <div class="plist-meta">40 Hours</div>
+          <ul class="plist-feat"><li>40 jam sesi persiapan TOEFL iBT</li><li>Pre-test &amp; progress test</li><li>Latihan intensif semua skill TOEFL</li></ul>
+        </div>
+        <div class="plist-price"><div class="plist-now">Rp 5.199.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-toefl.html">Detail kelas →</a>
+        </div>
+      </div>
       </div>
 
       <span class="prog-group-label">TOEFL ITP</span>
-      <div class="price-card-grid price-card-grid-3" style="grid-template-columns:repeat(2,1fr);">
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">TOEFL ITP</span>
-            <div class="price-card-price-main" style="margin-top:14px;">Rp 2.499.000</div>
-            <div class="price-card-meta">20 Hours</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>20 jam sesi persiapan TOEFL ITP</li>
-              <li>Pre-test &amp; progress test</li>
-              <li>Fokus Listening, Grammar &amp; Reading</li>
-            </ul>
-            <a class="more-link" href="class-toefl.html">More About the Class →</a>
-          </div>
+      <div class="plist">
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">TOEFL ITP</div>
+          <div class="plist-meta">20 Hours</div>
+          <ul class="plist-feat"><li>20 jam sesi persiapan TOEFL ITP</li><li>Pre-test &amp; progress test</li><li>Fokus Listening, Grammar &amp; Reading</li></ul>
         </div>
-
-        <div class="price-card">
-          <div class="price-card-header">
-            <span class="price-card-badge">TOEFL ITP</span>
-            <div class="price-card-price-main" style="margin-top:14px;">Rp 4.890.000</div>
-            <div class="price-card-meta">40 Hours</div>
-          </div>
-          <div class="price-card-body">
-            <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
-            <ul class="price-features">
-              <li>40 jam sesi persiapan TOEFL ITP</li>
-              <li>Pre-test &amp; progress test</li>
-              <li>Latihan intensif semua skill TOEFL ITP</li>
-            </ul>
-            <a class="more-link" href="class-toefl.html">More About the Class →</a>
-          </div>
+        <div class="plist-price"><div class="plist-now">Rp 2.499.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-toefl.html">Detail kelas →</a>
         </div>
-
+      </div>
+      <div class="plist-row">
+        <div class="plist-main">
+          <div class="plist-name">TOEFL ITP</div>
+          <div class="plist-meta">40 Hours</div>
+          <ul class="plist-feat"><li>40 jam sesi persiapan TOEFL ITP</li><li>Pre-test &amp; progress test</li><li>Latihan intensif semua skill TOEFL ITP</li></ul>
+        </div>
+        <div class="plist-price"><div class="plist-now">Rp 4.890.000</div></div>
+        <div class="plist-cta">
+          <a class="btn-dark" href="https://tutory-team-system-2.vercel.app/registration" target="_blank" rel="noopener">Daftar Sekarang</a>
+          <a class="plist-link" href="class-toefl.html">Detail kelas →</a>
+        </div>
+      </div>
       </div>
 
     </div><!-- /tab-toefl -->
@@ -1238,7 +1103,6 @@
           <li><a href="about.html">About Us</a></li>
           <li><a href="programs.html">Programs &amp; Pricing</a></li>
           <li><a href="learning-tools.html">Learning Tools</a></li>
-          <li><a href="/blog/">Blog</a></li>
           <li><a href="partnership.html">Partnership</a></li>
       <li><a href="index.html#contact">Contact</a></li>
         </ul>
