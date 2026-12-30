@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuliah ke Luar Negeri, Visa + Akomodasi — Tutory English</title>
+<meta name="description" content="Bandingkan biaya, universitas, persyaratan, dan beasiswa di Australia, Amerika Serikat, Kanada, Inggris Raya, dan Malaysia, plus pendampingan visa dan akomodasi bersama Tutory dan IDP.">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/redesign.css">
+<style>
+  /* ---- Program Tabs (pill style) ---- */
+  .prog-tab-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 48px;
+  }
+  .prog-tab-nav {
+    display: flex;
+    width: 100%;
+    background: #f0f2f5;
+    border-radius: 999px;
+    padding: 5px;
+    gap: 2px;
+  }
+  .prog-tab-btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    background: none;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted-2);
+    transition: background .2s, color .2s, box-shadow .2s;
+    white-space: nowrap;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .prog-tab-btn:hover { color: var(--ink); }
+  .prog-tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(47,97,246,.25);
+  }
+  .prog-tab-content { display: none; }
+  .prog-tab-content.active { display: block; }
+  .countdown-box{background:rgba(255,255,255,.2);border-radius:8px;padding:6px 10px;text-align:center;min-width:44px}
+  .countdown-box span{font-size:20px;font-weight:800;color:#fff;display:block;line-height:1}
+
+  /* ---- Accordion Program List ---- */
+  .prog-group-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 14px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .prog-list { list-style: none; padding: 0; margin: 0 0 40px; }
+  .prog-item {
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-md);
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .prog-item.open { border-color: var(--primary); }
+  .prog-item-header {
+    width: 100%;
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+  }
+  .prog-item-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+  .prog-item-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 3px;
+    line-height: 1.3;
+  }
+  .prog-item-meta { font-size: 12.5px; color: var(--muted-2); }
+  .prog-item-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .prog-item-price {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .prog-item-price s { font-size: 12px; font-weight: 400; color: var(--muted-2); display: block; text-decoration: line-through; }
+  .prog-chevron {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform .25s;
+  }
+  .prog-chevron svg { transition: transform .25s; }
+  .prog-item.open .prog-chevron svg { transform: rotate(180deg); }
+  .prog-item-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge-gold { background: #fff8e1; color: #a07000; border: 1px solid #f4b400; }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .badge-green { background: #e6f7ee; color: #1a7a40; }
+
+  /* Accordion body */
+  .prog-item-body {
+    display: none;
+    padding: 0 22px 22px;
+    border-top: 1px solid var(--line);
+  }
+  .prog-item.open .prog-item-body { display: block; }
+  .prog-body-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    padding-top: 20px;
+    align-items: start;
+  }
+  .prog-features { list-style: none; padding: 0; margin: 0 0 0; }
+  .prog-features li {
+    font-size: 13.5px;
+    color: var(--muted);
+    padding: 5px 0 5px 22px;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  .prog-features li:last-child { border-bottom: none; }
+  .prog-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .prog-cta-box { min-width: 200px; text-align: center; }
+  .prog-price-detail { margin-bottom: 16px; }
+  .prog-price-label { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); }
+  .prog-normal-price { font-size: 13px; color: var(--muted-2); text-decoration: line-through; }
+  .prog-promo-price { font-size: 26px; font-weight: 700; color: var(--primary); }
+  .prog-promo-price.no-strike { margin-top: 4px; }
+
+  /* Sub-divider for scholarship */
+  .prog-divider {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 32px 0 24px;
+  }
+
+  /* Note box */
+  .note-box { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 18px 22px; margin-top: 24px; font-size: 13.5px; }
+  .note-box ul { margin: 6px 0 0; }
+  .note-box li { color: var(--muted); }
+  .mt-40 { margin-top: 40px; }
+
+  /* ---- Pricing Cards ---- */
+  .price-card-grid {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 40px;
+    margin-top: 12px;
+  }
+  .price-card-grid-3 {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .price-card-grid-3 > .price-card {
+    flex: 0 0 calc(33.333% - 14px);
+    min-width: 240px;
+  }
+  .price-card-grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .price-card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.09);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .22s, box-shadow .22s;
+  }
+  .price-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 36px rgba(47,97,246,.2);
+  }
+  .price-card-header {
+    background: #eef2ff;
+    padding: 22px 22px 20px;
+    border-radius: 14px;
+    margin: 8px 8px 0;
+    transition: background .25s;
+  }
+  .price-card:hover .price-card-header {
+    background: linear-gradient(135deg, #2f61f6 0%, #4f7cf8 100%);
+  }
+  .price-card-badge {
+    display: inline-block;
+    background: rgba(255,255,255,.9);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+    letter-spacing: .02em;
+    transition: background .25s, color .25s;
+  }
+  .price-card:hover .price-card-badge {
+    background: rgba(255,255,255,.22);
+    color: #fff;
+  }
+  .price-card-price-original {
+    font-size: 12px;
+    text-decoration: line-through;
+    color: var(--muted-2);
+    display: block;
+    margin-bottom: 2px;
+    transition: color .25s;
+  }
+  .price-card:hover .price-card-price-original { color: rgba(255,255,255,.6); }
+  .price-card-price-main {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.15;
+    transition: color .25s;
+  }
+  .price-card:hover .price-card-price-main { color: #fff; }
+  .price-card-meta {
+    font-size: 12px;
+    color: var(--muted-2);
+    margin-top: 6px;
+    transition: color .25s;
+  }
+  .price-card:hover .price-card-meta { color: rgba(255,255,255,.75); }
+  .price-card-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .btn-dark {
+    background: #111;
+    color: #fff;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    display: block;
+    transition: opacity .15s;
+    margin-bottom: 18px;
+  }
+  .btn-dark:hover { opacity: .82; }
+  .price-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+    flex: 1;
+  }
+  .price-features li {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 6px 0 6px 22px;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  .price-features li:last-child { border-bottom: none; }
+  .price-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .price-card-link {
+    font-size: 12.5px;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    display: block;
+    margin-top: 6px;
+  }
+  .price-card-link:hover { text-decoration: underline; }
+  .price-group-label-wrap { margin: 40px 0 12px; }
+  @media (max-width: 900px) {
+    .price-card-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .price-card-grid-3, .price-card-grid-2 { grid-template-columns: 1fr; }
+  }
+
+  /* ---- Class lists ---- */
+  .plist { margin: 12px 0 40px; border-top: 1px solid var(--line); }
+  .plist-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 14px 36px; align-items: center; padding: 22px 8px; border-bottom: 1px solid var(--line); transition: background .15s; }
+  .plist-row:hover { background: var(--bg-soft); }
+  .plist-name { font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .plist-meta { font-size: 13px; color: var(--muted-2); margin-top: 3px; }
+  .plist-feat { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .plist-feat li { font-size: 13px; color: var(--muted); position: relative; padding-left: 18px; }
+  .plist-feat li::before { content: "✓"; position: absolute; left: 0; color: var(--primary); font-weight: 700; }
+  .plist-feat-col { flex-direction: column; flex-wrap: nowrap; gap: 4px; margin-top: 8px; }
+  .plist-price { text-align: right; min-width: 150px; }
+  .plist-orig { font-size: 12px; text-decoration: line-through; color: var(--muted-2); display: block; }
+  .plist-now { font-size: 22px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+  .plist-cta { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 170px; }
+  .plist-cta .btn-dark { margin: 0; width: 100%; padding: 11px 20px; }
+  .plist-link { font-size: 12.5px; font-weight: 600; color: var(--primary); text-decoration: none; }
+  .plist-link:hover { text-decoration: underline; }
+  .plist-sub { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; padding: 4px 8px 24px; border-bottom: 1px solid var(--line); margin-top: -1px; }
+  .plist-subtitle { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: .5px; }
+  @media (max-width: 760px) {
+    .plist-row { grid-template-columns: 1fr; padding: 20px 4px; }
+    .plist-price { text-align: left; }
+    .plist-cta { align-items: stretch; }
+    .plist-sub { grid-template-columns: 1fr; }
+  }
+
+  /* Perks strip */
+  .perks { margin: 0 auto 36px; }
+  .perks-title { text-align: center; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--primary); margin-bottom: 14px; }
+  .perks-grid { display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .perks-grid.perks-3 { grid-template-columns: repeat(3,1fr); }
+  .perk { padding: 20px 20px; border-right: 1px solid var(--line); }
+  .perk:last-child { border-right: none; }
+  .perk-title { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .perk p { font-size: 13px; line-height: 1.6; color: var(--muted); margin: 0; }
+  .perks-note { font-size: 12px; color: var(--muted-2); margin: 10px 4px 0; line-height: 1.6; }
+  .group-note { font-size: 13.5px; color: var(--muted); margin: 6px 0 4px; line-height: 1.6; }
+  @media (max-width: 900px) {
+    .perks-grid, .perks-grid.perks-3 { grid-template-columns: 1fr 1fr; }
+    .perk { border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) {
+    .perks-grid, .perks-grid.perks-3 { grid-template-columns: 1fr; }
+    .perk { border-right: none; }
+  }
+
+  /* Feature cards (IDP tab) */
+  .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+  .feat-card { background: var(--bg-soft); border-radius: var(--radius-md); padding: 20px; border: 1px solid var(--line); }
+  .feat-card h3 { font-size: 15px; margin-bottom: 6px; }
+  .feat-card p { font-size: 13.5px; margin: 0; }
+
+  @media (max-width: 620px) {
+    .prog-body-inner { grid-template-columns: 1fr; }
+    .prog-cta-box { text-align: left; }
+    .feat-grid { grid-template-columns: 1fr; }
+    .prog-item-right { flex-direction: column; align-items: flex-end; gap: 6px; }
+  }
+
+  /* ---- Christmas / Holiday Theme ---- */
+  @keyframes xmasFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-12px) rotate(10deg); }
+    66% { transform: translateY(-6px) rotate(-8deg); }
+  }
+  @keyframes xmasSnow {
+    0% { transform: translateY(-30px) rotate(0deg); opacity: 0; }
+    10% { opacity: .7; }
+    90% { opacity: .5; }
+    100% { transform: translateY(120px) rotate(360deg); opacity: 0; }
+  }
+  .xmas-bar {
+    background: linear-gradient(90deg, #991b1b 0%, #dc2626 40%, #b91c1c 70%, #991b1b 100%);
+    color: #fff;
+    text-align: center;
+    padding: 10px 48px 10px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    position: relative;
+    letter-spacing: .01em;
+  }
+  .xmas-bar a { color: #ffd700; text-decoration: underline; margin-left: 8px; }
+  .xmas-bar-close {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: #fff; cursor: pointer; font-size: 20px; line-height: 1; padding: 2px 4px;
+  }
+  .prog-tab-btn-holiday {
+    background: linear-gradient(135deg, #15803d, #166534) !important;
+    color: #fff !important;
+  }
+  .prog-tab-btn-holiday:hover, .prog-tab-btn-holiday.active {
+    background: linear-gradient(135deg, #dc2626, #991b1b) !important;
+    color: #fff !important;
+  }
+  /* Popup */
+  #xmasPopup {
+    display: none;
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,.55);
+    backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  #xmasPopup.show { display: flex; }
+  .xmas-popup-inner {
+    background: #fff;
+    border-radius: 24px;
+    max-width: 480px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    position: relative;
+    animation: xmasPopIn .35s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes xmasPopIn {
+    from { opacity: 0; transform: scale(.85) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .xmas-popup-top {
+    background: url('assets/img/christmas-popup-bg.jpg') center/cover no-repeat;
+    padding: 32px 28px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .xmas-flake {
+    position: absolute;
+    color: rgba(255,255,255,.5);
+    animation: xmasSnow 4s infinite;
+    pointer-events: none;
+  }
+  .xmas-popup-close {
+    position: absolute; top: 12px; right: 14px;
+    background: rgba(255,255,255,.2); border: none; border-radius: 50%;
+    width: 32px; height: 32px; cursor: pointer; font-size: 18px;
+    color: #fff; display: flex; align-items: center; justify-content: center;
+  }
+</style>
+<!-- SEO: jangan dihapus -->
+<link rel="canonical" href="https://www.tutory-english.com/programs-visa.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tutory English">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Kuliah ke Luar Negeri, Visa + Akomodasi — Tutory English">
+<meta property="og:description" content="Bandingkan biaya, universitas, persyaratan, dan beasiswa di Australia, Amerika Serikat, Kanada, Inggris Raya, dan Malaysia, plus pendampingan visa dan akomodasi bersama Tutory dan IDP.">
+<meta property="og:url" content="https://www.tutory-english.com/programs-visa.html">
+<meta property="og:image" content="https://www.tutory-english.com/assets/img/blog/skor-ielts-untuk-beasiswa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="rd">
+
+<!-- ============ CHRISTMAS BAR ============ -->
+
+<!-- ============ HEADER ============ -->
+<div id="rd-header"></div>
+
+<!-- ============ PEMBUKA ============ -->
+<section class="ab-hero"><img class="bg" src="assets/img/study/hero-campus.jpg" alt="">
+  <div class="rd-container">
+    <div class="rd-crumb"><a href="index.html" data-i18n="nav.home"></a> / <a href="programs.html" data-i18n="nav.programs"></a> / <span data-i18n="nav.p.visa"></span></div>
+    <h1>Wujudkan Impian Studi ke <span class="u">Luar Negeri</span><span data-lang="en"> Come True</span></h1>
+    <p>Tingkatkan skor IELTS dan siapkan seluruh kebutuhan beasiswa bersama Tutory.</p>
+    <div class="ab-btns"><button type="button" class="rd-btn rd-btn-primary" data-to="tujuan">Jelajahi Program<span aria-hidden="true"> →</span></button><a class="rd-btn ab-white" href="https://wa.me/6287762013051?text=Halo%20Tutory%2C%20saya%20ingin%20konsultasi%20rencana%20studi%20ke%20luar%20negeri" target="_blank" rel="noopener">Konsultasi Sekarang</a></div>
+    <div class="ab-idp"><img src="assets/img/idp-logo.png" alt="IDP"><span>Bekerja sama langsung dengan IDP</span></div>
+  </div>
+</section>
+<div class="rd-container ab-findwrap"><div class="ab-find" id="cari">
+  <div class="ab-ftabs"><button type="button" data-tab="biaya" class=on><i class="biaya"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></i><span>Biaya Studi</span></button><button type="button" data-tab="kampus"><i class="kampus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-5 9 5-9 5zM7 12.500V17c3 2 7 2 10 0v-4.500M21 10v5"/></svg></i><span>Kampus</span></button><button type="button" data-tab="syarat"><i class="syarat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.500"/><path d="M8.500 13.500L7 21l5-2.500L17 21l-1.500-7.500"/></svg></i><span>Syarat &amp; Beasiswa</span></button><button type="button" data-tab="jadwal"><i class="jadwal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></i><span>Jadwal Masuk</span></button></div>
+  <div class="ab-frow">
+    <label><small>Negara tujuan</small><select id="abC"><option value="australia">Australia</option><option value="amerika-serikat">Amerika Serikat</option><option value="kanada">Kanada</option><option value="eropa">Eropa</option><option value="malaysia">Malaysia</option></select></label>
+    <label><small>Jenjang</small><select id="abL"><option value="s1">S1 (Sarjana)</option><option value="s2">S2 (Magister)</option></select></label>
+    <div class="ab-res" data-r="australia-s1"><div><small>Durasi</small><b>3–4 tahun</b></div><div><small>Mulai kuliah</small><b>Feb–Mar</b></div><div><small>Kuliah + hidup / tahun</small><b>Rp484–865 jt</b></div></div><div class="ab-res" data-r="australia-s2" hidden><div><small>Durasi</small><b>1–2 tahun</b></div><div><small>Mulai kuliah</small><b>Feb–Mar</b></div><div><small>Kuliah + hidup / tahun</small><b>Rp506–975 jt</b></div></div><div class="ab-res" data-r="amerika-serikat-s1" hidden><div><small>Durasi</small><b>4 tahun</b></div><div><small>Mulai kuliah</small><b>Ags–Sep</b></div><div><small>Kuliah + hidup / tahun</small><b>Rp568–1.568 jt</b></div></div><div class="ab-res" data-r="amerika-serikat-s2" hidden><div><small>Durasi</small><b>1–2 tahun</b></div><div><small>Mulai kuliah</small><b>Ags–Sep</b></div><div><small>Kuliah + hidup / tahun</small><b>Rp568–1.485 jt</b></div></div><div class="ab-res" data-r="kanada-s1" hidden><div><small>Durasi</small><b>3–4 tahun</b></div><div><small>Mulai kuliah</small><b>Sep</b></div><div><small>Kuliah + hidup / tahun</small><b>Rp777–861 jt</b></div></div><div class="ab-res" data-r="kanada-s2" hidden><div><small>Durasi</small><b>1–2 tahun</b></div><div><small>Mulai kuliah</small><b>Sep</b></div><div><small>Kuliah + hidup / tahun</small><b>Rp564–648 jt</b></div></div><div class="ab-res" data-r="eropa-s1" hidden><div><small>Durasi</small><b>3–4 tahun</b></div><div><small>Mulai kuliah</small><b>Sep–Okt</b></div><div><small>Kuliah + hidup / tahun</small><b>Rp488–1.206 jt</b></div></div><div class="ab-res" data-r="eropa-s2" hidden><div><small>Durasi</small><b>1–2 tahun</b></div><div><small>Mulai kuliah</small><b>Sep–Okt</b></div><div><small>Kuliah + hidup / tahun</small><b>Rp436–1.030 jt</b></div></div><div class="ab-res" data-r="malaysia-s1" hidden><div><small>Durasi</small><b>3–4 tahun</b></div><div><small>Mulai kuliah</small><b>Sep–Okt</b></div><div><small>Kuliah + hidup / tahun</small><b>Rp116–300 jt</b></div></div><div class="ab-res" data-r="malaysia-s2" hidden><div><small>Durasi</small><b>1–2 tahun</b></div><div><small>Mulai kuliah</small><b>Sep–Okt</b></div><div><small>Kuliah + hidup / tahun</small><b>Rp152–308 jt</b></div></div>
+    <button type="button" class="rd-btn rd-btn-primary" id="abGo">Lihat Info</button>
+  </div>
+</div></div>
+
+<!-- ============ TUJUAN STUDI ============ -->
+<section class="rd-section ab-dest" id="tujuan"><div class="rd-container">
+  <div class="ab-hd"><h2>Tujuan Studi Populer</h2><svg class="ab-plane" viewBox="0 0 150 60" aria-hidden="true"><path class="d" d="M4 52c14-26 34-30 46-14s24 12 44-8"/><path d="M98 30l44-24-16 42-11-13zM115 35l27-29M115 35l-2 14 7-8"/></svg><button type="button" class="lk" data-to="banding">Bandingkan Semua<span aria-hidden="true"> →</span></button></div>
+  <div class="ab-cards"><button type="button" class="ab-card" data-c="australia"><img src="assets/img/study/australia.jpg" alt="Sydney Opera House dan Harbour Bridge"><span class="tag t0">Praktis &amp; riset</span><span class="in"><b>Australia</b><span><span>IELTS umumnya</span> 6.0–6.5+</span><span class="pr">S1 dari <strong>Rp484 jt</strong> / tahun</span></span></button><button type="button" class="ab-card" data-c="amerika-serikat"><img src="assets/img/study/amerika.jpg" alt="Gedung kampus berbata merah dengan menara jam di Amerika Serikat"><span class="tag t1">Fleksibel &amp; inovatif</span><span class="in"><b>Amerika Serikat</b><span><span>IELTS umumnya</span> 6.0–7.0+</span><span class="pr">S1 dari <strong>Rp568 jt</strong> / tahun</span></span></button><button type="button" class="ab-card" data-c="kanada"><img src="assets/img/study/kanada.jpg" alt="Pemandangan kota Toronto dengan CN Tower"><span class="tag t2">Pengalaman industri</span><span class="in"><b>Kanada</b><span><span>IELTS umumnya</span> 6.0–6.5+</span><span class="pr">S1 dari <strong>Rp777 jt</strong> / tahun</span></span></button><button type="button" class="ab-card" data-c="eropa"><img src="assets/img/study/eropa.jpg" alt="Pemandangan kota di Eropa dengan gedung-gedung bersejarah"><span class="tag t3">S2 mulai 1 tahun</span><span class="in"><b>Eropa</b><span><span>Inggris Raya</span> · <span>IELTS umumnya</span> 6.0–7.0+</span><span class="pr">S1 dari <strong>Rp488 jt</strong> / tahun</span></span></button><button type="button" class="ab-card" data-c="malaysia"><img src="assets/img/study/malaysia.jpg" alt="Menara Kembar Petronas di Kuala Lumpur"><span class="tag t4">Dekat &amp; terjangkau</span><span class="in"><b>Malaysia</b><span><span>IELTS umumnya</span> 5.0–6.5+</span><span class="pr">S1 dari <strong>Rp116 jt</strong> / tahun</span></span></button></div>
+  <div class="ab-detail" id="detail">
+  <div class="ab-ctabs"><button type="button" data-c="australia" class=on>Australia</button><button type="button" data-c="amerika-serikat">Amerika Serikat</button><button type="button" data-c="kanada">Kanada</button><button type="button" data-c="eropa">Eropa</button><button type="button" data-c="malaysia">Malaysia</button></div>
+  <div class="ab-ptabs"><button type="button" data-tab="ringkasan" class=on><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Ringkasan</span></button><button type="button" data-tab="biaya"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg><span>Biaya Studi</span></button><button type="button" data-tab="kampus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-5 9 5-9 5zM7 12.500V17c3 2 7 2 10 0v-4.500M21 10v5"/></svg><span>Kampus</span></button><button type="button" data-tab="syarat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.500"/><path d="M8.500 13.500L7 21l5-2.500L17 21l-1.500-7.500"/></svg><span>Syarat &amp; Beasiswa</span></button><button type="button" data-tab="jadwal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>Jadwal Masuk</span></button></div>
+    <div class="ab-ct" data-ct="australia">
+    <div class="ab-pn on" data-p="ringkasan"><div class="ab-two"><div class="ab-ph"><img src="assets/img/study/australia.jpg" alt="Sydney Opera House dan Harbour Bridge" loading="lazy"></div><div><h3>Kuliah di Australia</h3><p class="tl">Pembelajaran praktis dan pendidikan berbasis riset.</p><p>Australia menawarkan program gelar akademik, pendidikan vokasional, dan jalur persiapan. Metode pembelajaran menggabungkan teori, diskusi, studi kasus, proyek, penelitian, dan pengalaman praktis. Negara ini juga memiliki Group of Eight (Go8), kelompok universitas yang berfokus pada riset.</p></div></div>
+      <div class="ab-two mt"><div><h4>Kenapa kuliah di sini?</h4><ul class="ab-ul"><li>Universitas bereputasi internasional dan jaringan riset kuat.</li><li>Pendidikan yang menekankan keterampilan dan kebutuhan industri.</li><li>Magang atau penempatan industri pada program tertentu.</li><li>Lingkungan multikultural dan relatif dekat dengan Indonesia.</li></ul></div><div><h4>Sistem pendidikan</h4><table class="ab-tb"><thead><tr><th>Program</th><th>Durasi</th></tr></thead><tbody><tr><td>Program persiapan</td><td>8–12 bulan</td></tr><tr><td>Diploma</td><td>1–2 tahun</td></tr><tr><td>S1 (Sarjana)</td><td>3–4 tahun</td></tr><tr><td>Sertifikat pascasarjana</td><td>6–12 bulan</td></tr><tr><td>S2 (Magister)</td><td>1–2 tahun</td></tr><tr><td>S3 (Doktor)</td><td>3–4 tahun</td></tr></tbody></table></div></div></div>
+    <div class="ab-pn" data-p="biaya"><div class="ab-two"><div><h4>Biaya kuliah</h4><table class="ab-tb"><thead><tr><th>Program</th><th>AUD / tahun</th></tr></thead><tbody><tr><td>S1 (Sarjana)</td><td>20.000–45.000</td></tr><tr><td>S2 (Magister)</td><td>22.000–55.000</td></tr><tr><td>S3 (Doktor)</td><td>30.000–60.000</td></tr></tbody></table><p class="nt">Biaya kuliah adalah estimasi perencanaan. Study Australia menekankan bahwa biaya aktual berbeda-beda dan bisa lebih tinggi daripada persyaratan finansial visa.</p></div>
+      <div><h4>Akomodasi &amp; biaya hidup</h4><div class="ab-big"><span>Estimasi biaya hidup total</span><b>AUD 2.000–2.800+ / bulan</b></div><table class="ab-tb"><thead><tr><th>Kebutuhan</th><th>AUD / bulan</th></tr></thead><tbody><tr><td>Akomodasi di kampus</td><td>440–1.120</td></tr><tr><td>Tempat tinggal bersama</td><td>740–1.760</td></tr><tr><td>Makanan (per minggu)</td><td>140–280</td></tr><tr><td>Transportasi</td><td>75–200</td></tr><tr><td>Restoran (sekali makan)</td><td>20–60</td></tr></tbody></table><p class="nt">Sydney dan Melbourne dapat membutuhkan anggaran lebih tinggi. Hitung asuransi kesehatan (OSHC), deposit akomodasi, biaya visa, dan tiket pesawat secara terpisah.</p><p class="nt">Angka per kebutuhan adalah perkiraan, bukan daftar biaya yang harus dijumlahkan seluruhnya.</p></div></div></div>
+    <div class="ab-pn" data-p="kampus"><h4>Contoh universitas terkemuka</h4><div class="ab-unis"><a class="ab-uni" href="https://www.unimelb.edu.au" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/melbourne.png" alt="Logo University of Melbourne" loading="lazy"></span><b>University of Melbourne</b><small>Melbourne, Victoria</small><span>Kedokteran, Pendidikan, Hukum, Bisnis</span></a><a class="ab-uni" href="https://www.sydney.edu.au" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/sydney.png" alt="Logo University of Sydney" loading="lazy"></span><b>University of Sydney</b><small>Sydney, NSW</small><span>Kedokteran, Teknik, Bisnis, Hukum</span></a><a class="ab-uni" href="https://www.unsw.edu.au" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/unsw.png" alt="Logo UNSW Sydney" loading="lazy"></span><b>UNSW Sydney</b><small>Sydney, NSW</small><span>Teknik, Bisnis, Ilmu Komputer</span></a><a class="ab-uni" href="https://www.anu.edu.au" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/anu.png" alt="Logo Australian National University (ANU)" loading="lazy"></span><b>Australian National University (ANU)</b><small>Canberra, ACT</small><span>Hubungan Internasional, Kebijakan Publik</span></a><a class="ab-uni" href="https://www.monash.edu" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/monash.png" alt="Logo Monash University" loading="lazy"></span><b>Monash University</b><small>Melbourne, Victoria</small><span>Farmasi, Teknik, Pendidikan</span></a><a class="ab-uni" href="https://www.uq.edu.au" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/uq.png" alt="Logo University of Queensland (UQ)" loading="lazy"></span><b>University of Queensland (UQ)</b><small>Brisbane, Queensland</small><span>Bioteknologi, Lingkungan, Kesehatan</span></a><a class="ab-uni" href="https://www.uwa.edu.au" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/uwa.png" alt="Logo University of Western Australia (UWA)" loading="lazy"></span><b>University of Western Australia (UWA)</b><small>Perth, WA</small><span>Pertambangan, Ilmu Kebumian, Teknik</span></a><a class="ab-uni" href="https://www.adelaideuni.edu.au" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/adelaide.png" alt="Logo Adelaide University" loading="lazy"></span><b>Adelaide University</b><small>Adelaide, SA</small><span>Teknik, Pertanian, Kesehatan</span></a></div><p class="nt">Contoh kampus dan bidang studi yang dikenal, bukan peringkat atau daftar mitra Tutory. Nama dan logo milik masing-masing universitas. Klik kartu untuk membuka situs resminya.</p></div>
+    <div class="ab-pn" data-p="syarat"><div class="ab-big ie"><span><strong>Persyaratan umum IELTS Academic</strong>Skor keseluruhan dan minimum per bagian bergantung pada program.</span><b>6.0–6.5+</b></div><div class="ab-two mt"><div><h4>Syarat pendaftaran</h4><ul class="ab-ul"><li>Ijazah dan transkrip akademik.</li><li>CV, rekomendasi, atau esai tujuan studi jika diminta.</li><li>Paspor dan bukti kemampuan finansial.</li><li>Konfirmasi pendaftaran (CoE), asuransi OSHC, serta dokumen Genuine Student untuk proses visa sesuai aturan.</li></ul></div><div><h4>Peluang beasiswa</h4><ul class="ab-ul"><li>Australia Awards Scholarships</li><li>LPDP sesuai ketentuan</li><li>Research Training Program (RTP)</li><li>Beasiswa universitas: Melbourne, Monash, Sydney, UNSW, dan lainnya</li></ul></div></div><p class="nt">Persyaratan, kelayakan beasiswa, dan jadwal harus dicek langsung. Penerimaan serta visa tidak dijamin.</p></div>
+    <div class="ab-pn" data-p="jadwal"><h4>Periode masuk kuliah</h4><table class="ab-tb"><thead><tr><th>Periode</th><th>Awal kuliah</th><th>Pendaftaran umumnya</th></tr></thead><tbody><tr><td>Semester 1 (utama)</td><td>Feb–Mar</td><td>Ags–Des sebelumnya</td></tr><tr><td>Semester 2</td><td>Jul–Ags</td><td>Feb–Mei</td></tr><tr><td>Trimester 3 (terbatas)</td><td>Okt–Nov</td><td>Mei–Sep</td></tr></tbody></table><p class="nt">Jadwal bersifat indikatif; tenggat berbeda per kampus dan program. Cek kalender resmi sebelum mendaftar.</p></div>
+    <div class="ab-foot"><a href="https://www.studyaustralia.gov.au/en/life-in-australia/living-and-education-costs" target="_blank" rel="noopener"><span>Rujukan resmi:</span> Study Australia ↗</a><a class="rd-btn rd-btn-primary" href="https://wa.me/6287762013051?text=Halo%20Tutory%2C%20saya%20ingin%20konsultasi%20kuliah%20di%20Australia" target="_blank" rel="noopener" data-i18n="svc.cta"></a></div>
+  </div>
+  <div class="ab-ct" data-ct="amerika-serikat" hidden>
+    <div class="ab-pn on" data-p="ringkasan"><div class="ab-two"><div class="ab-ph"><img src="assets/img/study/amerika.jpg" alt="Gedung kampus berbata merah dengan menara jam di Amerika Serikat" loading="lazy"></div><div><h3>Kuliah di Amerika Serikat</h3><p class="tl">Fleksibilitas akademik, riset, dan inovasi.</p><p>Amerika Serikat menawarkan pilihan institusi yang sangat beragam, mulai dari kolese komunitas (community college) hingga universitas riset. Mahasiswa dapat mengeksplorasi mata kuliah lintas disiplin dan sering kali menentukan fokus studi secara bertahap. Pembelajaran menekankan diskusi, proyek, riset, presentasi, dan pemecahan masalah.</p></div></div>
+      <div class="ab-two mt"><div><h4>Kenapa kuliah di sini?</h4><ul class="ab-ul"><li>Pilihan jurusan dan universitas yang sangat luas.</li><li>Fleksibilitas memilih jurusan utama, jurusan tambahan, dan mata kuliah pilihan.</li><li>Ekosistem inovasi, riset, dan kewirausahaan yang kuat.</li><li>Kesempatan magang dan pengalaman praktis sesuai program serta ketentuan yang berlaku.</li></ul></div><div><h4>Sistem pendidikan</h4><table class="ab-tb"><thead><tr><th>Program</th><th>Durasi</th></tr></thead><tbody><tr><td>Diploma dua tahun (Associate)</td><td>2 tahun</td></tr><tr><td>S1 (Sarjana)</td><td>4 tahun</td></tr><tr><td>S2 (Magister)</td><td>1–2 tahun</td></tr><tr><td>S3 (Doktor)</td><td>4–7 tahun</td></tr></tbody></table></div></div></div>
+    <div class="ab-pn" data-p="biaya"><div class="ab-two"><div><h4>Biaya kuliah</h4><table class="ab-tb"><thead><tr><th>Program</th><th>USD / tahun</th></tr></thead><tbody><tr><td>Kolese komunitas</td><td>8.000–20.000</td></tr><tr><td>S1, universitas negeri</td><td>20.000–40.000</td></tr><tr><td>S1, universitas swasta</td><td>35.000–65.000+</td></tr><tr><td>S2 (Magister)</td><td>20.000–60.000+</td></tr></tbody></table><p class="nt">Biaya kuliah adalah estimasi perencanaan, bukan tarif nasional. Program profesional (Kedokteran, Hukum, MBA) dapat jauh lebih mahal.</p></div>
+      <div><h4>Akomodasi &amp; biaya hidup</h4><div class="ab-big"><span>Estimasi biaya hidup total</span><b>USD 1.200–2.500+ / bulan</b></div><table class="ab-tb"><thead><tr><th>Kebutuhan</th><th>USD / bulan</th></tr></thead><tbody><tr><td>Asrama universitas</td><td>700–1.500</td></tr><tr><td>Apartemen bersama</td><td>600–1.400</td></tr><tr><td>Apartemen pribadi</td><td>1.200–2.500+</td></tr><tr><td>Makanan</td><td>250–500</td></tr><tr><td>Transportasi</td><td>50–150</td></tr><tr><td>Kebutuhan pribadi</td><td>100–300</td></tr></tbody></table><p class="nt">New York, Boston, dan San Francisco umumnya lebih mahal. Kota kecil atau pinggiran kota dapat menawarkan biaya yang lebih rendah.</p><p class="nt">Angka per kebutuhan adalah perkiraan, bukan daftar biaya yang harus dijumlahkan seluruhnya.</p></div></div></div>
+    <div class="ab-pn" data-p="kampus"><h4>Contoh universitas terkemuka</h4><div class="ab-unis"><a class="ab-uni" href="https://www.mit.edu" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/mit.png" alt="Logo Massachusetts Institute of Technology (MIT)" loading="lazy"></span><b>Massachusetts Institute of Technology (MIT)</b><small>Cambridge, MA</small><span>Teknik, Ilmu Komputer, AI</span></a><a class="ab-uni" href="https://www.harvard.edu" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/harvard.png" alt="Logo Harvard University" loading="lazy"></span><b>Harvard University</b><small>Cambridge, MA</small><span>Hukum, Kedokteran, Bisnis, Kebijakan Publik</span></a><a class="ab-uni" href="https://www.stanford.edu" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/stanford.png" alt="Logo Stanford University" loading="lazy"></span><b>Stanford University</b><small>Stanford, CA</small><span>Teknik, Kewirausahaan, Ilmu Komputer</span></a><a class="ab-uni" href="https://www.princeton.edu" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/princeton.png" alt="Logo Princeton University" loading="lazy"></span><b>Princeton University</b><small>Princeton, NJ</small><span>Ekonomi, Matematika, Urusan Publik</span></a><a class="ab-uni" href="https://www.berkeley.edu" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/berkeley.png" alt="Logo University of California, Berkeley" loading="lazy"></span><b>University of California, Berkeley</b><small>Berkeley, CA</small><span>Teknik, Bisnis, Ilmu Data</span></a></div><p class="nt">Contoh kampus dan bidang studi yang dikenal, bukan peringkat atau daftar mitra Tutory. Nama dan logo milik masing-masing universitas. Klik kartu untuk membuka situs resminya.</p></div>
+    <div class="ab-pn" data-p="syarat"><div class="ab-big ie"><span><strong>Persyaratan umum IELTS Academic</strong>Skor keseluruhan dan minimum per bagian bergantung pada program.</span><b>6.0–7.0+</b></div><div class="ab-two mt"><div><h4>Syarat pendaftaran</h4><ul class="ab-ul"><li>Ijazah dan transkrip akademik.</li><li>Esai aplikasi atau esai tujuan studi, dan surat rekomendasi.</li><li>SAT/ACT atau GRE/GMAT jika diwajibkan.</li><li>Paspor, bukti finansial, dan dokumen pendukung sesuai institusi.</li></ul></div><div><h4>Peluang beasiswa</h4><ul class="ab-ul"><li>Fulbright (umumnya studi pascasarjana)</li><li>LPDP sesuai ketentuan</li><li>Beasiswa prestasi dan bantuan keuangan dari universitas</li><li>Asisten pengajar atau asisten riset pascasarjana</li></ul></div></div><p class="nt">Persyaratan, kelayakan beasiswa, dan jadwal harus dicek langsung. Penerimaan serta visa tidak dijamin.</p></div>
+    <div class="ab-pn" data-p="jadwal"><h4>Periode masuk kuliah</h4><table class="ab-tb"><thead><tr><th>Periode</th><th>Awal kuliah</th><th>Pendaftaran umumnya</th></tr></thead><tbody><tr><td>Musim gugur (utama)</td><td>Ags–Sep</td><td>Ags–Mar sebelumnya</td></tr><tr><td>Musim semi</td><td>Jan</td><td>Jun–Okt sebelumnya</td></tr><tr><td>Musim panas (terbatas)</td><td>Mei–Jun</td><td>Nov–Mar sebelumnya</td></tr></tbody></table><p class="nt">Jadwal bersifat indikatif; tenggat berbeda per kampus dan program. Cek kalender resmi sebelum mendaftar.</p></div>
+    <div class="ab-foot"><a href="https://educationusa.state.gov/your-5-steps-us-study/finance-your-studies" target="_blank" rel="noopener"><span>Rujukan resmi:</span> EducationUSA ↗</a><a class="rd-btn rd-btn-primary" href="https://wa.me/6287762013051?text=Halo%20Tutory%2C%20saya%20ingin%20konsultasi%20kuliah%20di%20Amerika%20Serikat" target="_blank" rel="noopener" data-i18n="svc.cta"></a></div>
+  </div>
+  <div class="ab-ct" data-ct="kanada" hidden>
+    <div class="ab-pn on" data-p="ringkasan"><div class="ab-two"><div class="ab-ph"><img src="assets/img/study/kanada.jpg" alt="Pemandangan kota Toronto dengan CN Tower" loading="lazy"></div><div><h3>Kuliah di Kanada</h3><p class="tl">Pendidikan berkualitas dan pengalaman industri.</p><p>Kanada menawarkan jalur universitas dan kolese dengan fokus akademik maupun keterampilan profesional. Banyak program menyediakan kuliah sambil magang (co-op) atau pembelajaran terpadu dengan kerja; ketersediaan dan kelayakan bergantung pada institusi serta program yang dipilih. Lingkungan multikultural membantu mahasiswa beradaptasi.</p></div></div>
+      <div class="ab-two mt"><div><h4>Kenapa kuliah di sini?</h4><ul class="ab-ul"><li>Kualifikasi akademik yang dikenal secara internasional.</li><li>Pilihan program kolese, universitas, dan pascasarjana.</li><li>Program magang (co-op) dan pembelajaran berbasis industri pada program tertentu.</li><li>Lingkungan beragam dan peluang riset di berbagai bidang.</li></ul></div><div><h4>Sistem pendidikan</h4><table class="ab-tb"><thead><tr><th>Program</th><th>Durasi</th></tr></thead><tbody><tr><td>Diploma kolese</td><td>1–3 tahun</td></tr><tr><td>S1 (Sarjana)</td><td>3–4 tahun</td></tr><tr><td>Sertifikat pascasarjana</td><td>1–2 tahun</td></tr><tr><td>S2 (Magister)</td><td>1–2 tahun</td></tr><tr><td>S3 (Doktor)</td><td>4–6 tahun</td></tr></tbody></table></div></div></div>
+    <div class="ab-pn" data-p="biaya"><div class="ab-two"><div><h4>Biaya kuliah</h4><table class="ab-tb"><thead><tr><th>Program</th><th>CAD / tahun</th></tr></thead><tbody><tr><td>Diploma kolese</td><td>16.000–25.000</td></tr><tr><td>S1 (rata-rata nasional)</td><td>41.746</td></tr><tr><td>Pascasarjana (rata-rata)</td><td>24.028</td></tr></tbody></table><p class="nt">Biaya S1 dan pascasarjana adalah rata-rata nasional Statistics Canada 2026 yang dikutip EduCanada, bukan biaya masing-masing kampus.</p></div>
+      <div><h4>Akomodasi &amp; biaya hidup</h4><div class="ab-big"><span>Estimasi biaya hidup total</span><b>CAD 23.000+ / tahun</b></div><table class="ab-tb"><thead><tr><th>Kebutuhan</th><th>CAD / bulan</th></tr></thead><tbody><tr><td>Akomodasi</td><td>500–2.000</td></tr><tr><td>Makanan</td><td>240–480</td></tr><tr><td>Transportasi</td><td>80–156</td></tr><tr><td>Internet</td><td>50–100</td></tr><tr><td>Asuransi kesehatan</td><td>75–120</td></tr><tr><td>Hiburan &amp; lainnya</td><td>120+</td></tr></tbody></table><p class="nt">Toronto dan Vancouver cenderung lebih mahal. EduCanada menyarankan anggaran hidup minimal sekitar CAD 23.000 per tahun; kebutuhan aktual dapat lebih tinggi.</p><p class="nt">Angka per kebutuhan adalah perkiraan, bukan daftar biaya yang harus dijumlahkan seluruhnya.</p></div></div></div>
+    <div class="ab-pn" data-p="kampus"><h4>Contoh universitas terkemuka</h4><div class="ab-unis"><a class="ab-uni" href="https://www.utoronto.ca" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/toronto.png" alt="Logo University of Toronto" loading="lazy"></span><b>University of Toronto</b><small>Toronto, Ontario</small><span>Kedokteran, Teknik, Bisnis, Ilmu Komputer</span></a><a class="ab-uni" href="https://www.ubc.ca" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/ubc.png" alt="Logo University of British Columbia" loading="lazy"></span><b>University of British Columbia</b><small>Vancouver, BC</small><span>Ilmu Lingkungan, Teknik, Ilmu Hayati</span></a><a class="ab-uni" href="https://www.mcgill.ca" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/mcgill.png" alt="Logo McGill University" loading="lazy"></span><b>McGill University</b><small>Montreal, Quebec</small><span>Kedokteran, Hukum, Riset</span></a><a class="ab-uni" href="https://www.uwaterloo.ca" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/waterloo.png" alt="Logo University of Waterloo" loading="lazy"></span><b>University of Waterloo</b><small>Waterloo, Ontario</small><span>Ilmu Komputer, Teknik, Program Magang (Co-op)</span></a><a class="ab-uni" href="https://www.ualberta.ca" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/alberta.png" alt="Logo University of Alberta" loading="lazy"></span><b>University of Alberta</b><small>Edmonton, Alberta</small><span>Teknik, Energi, AI</span></a></div><p class="nt">Contoh kampus dan bidang studi yang dikenal, bukan peringkat atau daftar mitra Tutory. Nama dan logo milik masing-masing universitas. Klik kartu untuk membuka situs resminya.</p></div>
+    <div class="ab-pn" data-p="syarat"><div class="ab-big ie"><span><strong>Persyaratan umum IELTS Academic</strong>Skor keseluruhan dan minimum per bagian bergantung pada program.</span><b>6.0–6.5+</b></div><div class="ab-two mt"><div><h4>Syarat pendaftaran</h4><ul class="ab-ul"><li>Ijazah dan transkrip akademik.</li><li>Esai tujuan studi atau pernyataan pribadi jika diminta.</li><li>Rekomendasi dan CV untuk program tertentu.</li><li>Paspor, surat penerimaan, bukti finansial, dan dokumen izin studi sesuai ketentuan.</li></ul></div><div><h4>Peluang beasiswa</h4><ul class="ab-ul"><li>LPDP sesuai ketentuan</li><li>Lester B. Pearson International Scholarship</li><li>UBC International Scholars Program</li><li>Beasiswa masuk universitas dan beasiswa riset pascasarjana</li></ul></div></div><p class="nt">Persyaratan, kelayakan beasiswa, dan jadwal harus dicek langsung. Penerimaan serta visa tidak dijamin.</p></div>
+    <div class="ab-pn" data-p="jadwal"><h4>Periode masuk kuliah</h4><table class="ab-tb"><thead><tr><th>Periode</th><th>Awal kuliah</th><th>Pendaftaran umumnya</th></tr></thead><tbody><tr><td>Musim gugur (utama)</td><td>Sep</td><td>Okt–Mar sebelumnya</td></tr><tr><td>Musim dingin</td><td>Jan</td><td>Mei–Sep sebelumnya</td></tr><tr><td>Musim semi/panas</td><td>Mei</td><td>Okt–Feb sebelumnya</td></tr></tbody></table><p class="nt">Jadwal bersifat indikatif; tenggat berbeda per kampus dan program. Cek kalender resmi sebelum mendaftar.</p></div>
+    <div class="ab-foot"><a href="https://www.educanada.ca/programs-programmes/education_cost-cout_education.aspx?lang=eng" target="_blank" rel="noopener"><span>Rujukan resmi:</span> EduCanada ↗</a><a class="rd-btn rd-btn-primary" href="https://wa.me/6287762013051?text=Halo%20Tutory%2C%20saya%20ingin%20konsultasi%20kuliah%20di%20Kanada" target="_blank" rel="noopener" data-i18n="svc.cta"></a></div>
+  </div>
+  <div class="ab-ct" data-ct="eropa" hidden>
+    <div class="ab-pn on" data-p="ringkasan"><div class="ab-two"><div class="ab-ph"><img src="assets/img/study/eropa.jpg" alt="Pemandangan kota di Eropa dengan gedung-gedung bersejarah" loading="lazy"></div><div><h3>Kuliah di Eropa: Inggris Raya</h3><p class="tl">Tradisi akademik dan durasi studi yang efisien.</p><p>Inggris Raya memiliki tradisi pendidikan tinggi dan riset yang panjang. Perkuliahan menekankan belajar mandiri, seminar, pembacaan literatur, argumentasi, penulisan akademik, serta penelitian. Banyak program S1 di Inggris berlangsung tiga tahun, sedangkan sebagian besar program S2 berbasis perkuliahan dapat selesai dalam satu tahun.</p></div></div>
+      <div class="ab-two mt"><div><h4>Kenapa kuliah di sini?</h4><ul class="ab-ul"><li>Universitas dengan reputasi global dan tradisi penelitian.</li><li>Banyak program S2 penuh waktu berdurasi satu tahun.</li><li>Pilihan spesialisasi akademik dan jaringan profesional.</li><li>Peluang beasiswa dari universitas maupun lembaga pendanaan.</li></ul></div><div><h4>Sistem pendidikan</h4><table class="ab-tb"><thead><tr><th>Program</th><th>Durasi</th></tr></thead><tbody><tr><td>Program persiapan</td><td>1 tahun</td></tr><tr><td>S1 (Sarjana)</td><td>3–4 tahun</td></tr><tr><td>S2 (Magister)</td><td>1–2 tahun</td></tr><tr><td>S3 (Doktor)</td><td>3–4 tahun</td></tr></tbody></table></div></div></div>
+    <div class="ab-pn" data-p="biaya"><div class="ab-two"><div><h4>Biaya kuliah</h4><table class="ab-tb"><thead><tr><th>Program</th><th>GBP / tahun</th></tr></thead><tbody><tr><td>S1 (Sarjana)</td><td>11.400–38.000</td></tr><tr><td>S2 (Magister)</td><td>9.000–30.000</td></tr></tbody></table><p class="nt">Program kedokteran, MBA, dan beberapa program premium bisa lebih mahal. Pendaftaran S1 biasanya melalui UCAS; Oxford, Cambridge, dan program tertentu dibuka lebih awal.</p></div>
+      <div><h4>Akomodasi &amp; biaya hidup</h4><div class="ab-big"><span>Estimasi biaya hidup total</span><b>GBP 900–1.400 / bulan</b></div><table class="ab-tb"><thead><tr><th>Kebutuhan</th><th>GBP / bulan</th></tr></thead><tbody><tr><td>Asrama (London / luar)</td><td>848 / 664</td></tr><tr><td>Kamar bersama (London / luar)</td><td>750 / 554</td></tr><tr><td>Listrik &amp; air (London / luar)</td><td>140 / 80</td></tr><tr><td>Makanan (London / luar)</td><td>155 / 116</td></tr><tr><td>Transportasi (London / luar)</td><td>103 / 54</td></tr></tbody></table><p class="nt">London: sekitar GBP 1.300–1.400 per bulan; luar London: GBP 900–1.300 per bulan. Biaya aktual bisa lebih besar.</p><p class="nt">Angka per kebutuhan adalah perkiraan, bukan daftar biaya yang harus dijumlahkan seluruhnya.</p></div></div></div>
+    <div class="ab-pn" data-p="kampus"><h4>Contoh universitas terkemuka</h4><div class="ab-unis"><a class="ab-uni" href="https://www.ox.ac.uk" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/oxford.png" alt="Logo University of Oxford" loading="lazy"></span><b>University of Oxford</b><small>Oxford, Inggris</small><span>Humaniora, Kedokteran, Hukum, Politik</span></a><a class="ab-uni" href="https://www.cam.ac.uk" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/cambridge.png" alt="Logo University of Cambridge" loading="lazy"></span><b>University of Cambridge</b><small>Cambridge, Inggris</small><span>Matematika, Ilmu Alam, Teknik</span></a><a class="ab-uni" href="https://www.imperial.ac.uk" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/imperial.png" alt="Logo Imperial College London" loading="lazy"></span><b>Imperial College London</b><small>London, Inggris</small><span>Teknik, Kedokteran, Sains</span></a><a class="ab-uni" href="https://www.ucl.ac.uk" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/ucl.png" alt="Logo University College London (UCL)" loading="lazy"></span><b>University College London (UCL)</b><small>London, Inggris</small><span>Arsitektur, Pendidikan, Kedokteran</span></a><a class="ab-uni" href="https://www.ed.ac.uk" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/edinburgh.png" alt="Logo University of Edinburgh" loading="lazy"></span><b>University of Edinburgh</b><small>Edinburgh, Skotlandia</small><span>AI, Informatika, Humaniora</span></a><a class="ab-uni" href="https://www.manchester.ac.uk" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/manchester.png" alt="Logo University of Manchester" loading="lazy"></span><b>University of Manchester</b><small>Manchester, Inggris</small><span>Bisnis, Teknik, Ilmu Sosial</span></a></div><p class="nt">Contoh kampus dan bidang studi yang dikenal, bukan peringkat atau daftar mitra Tutory. Nama dan logo milik masing-masing universitas. Klik kartu untuk membuka situs resminya.</p></div>
+    <div class="ab-pn" data-p="syarat"><div class="ab-big ie"><span><strong>Persyaratan umum IELTS Academic</strong>Skor keseluruhan dan minimum per bagian bergantung pada program.</span><b>6.0–7.0+</b></div><div class="ab-two mt"><div><h4>Syarat pendaftaran</h4><ul class="ab-ul"><li>Ijazah dan transkrip akademik.</li><li>Dokumen motivasi atau pernyataan pribadi, sesuai jalur.</li><li>Referensi akademik, CV, atau portofolio jika diperlukan.</li><li>Paspor; CAS untuk proses visa setelah memenuhi syarat.</li></ul></div><div><h4>Peluang beasiswa</h4><ul class="ab-ul"><li>Beasiswa Chevening (S2)</li><li>LPDP sesuai ketentuan</li><li>GREAT Scholarships (cek daftar negara dan tahun)</li><li>Gates Cambridge, Clarendon, serta beasiswa universitas</li></ul></div></div><p class="nt">Persyaratan, kelayakan beasiswa, dan jadwal harus dicek langsung. Penerimaan serta visa tidak dijamin.</p></div>
+    <div class="ab-pn" data-p="jadwal"><h4>Periode masuk kuliah</h4><table class="ab-tb"><thead><tr><th>Periode</th><th>Awal kuliah</th><th>Pendaftaran umumnya</th></tr></thead><tbody><tr><td>Musim gugur (utama)</td><td>Sep–Okt</td><td>Sep–Jun sebelumnya</td></tr><tr><td>Musim dingin</td><td>Jan–Feb</td><td>Jun–Nov sebelumnya</td></tr><tr><td>Musim semi (terbatas)</td><td>Apr–Mei</td><td>Tergantung kampus</td></tr></tbody></table><p class="nt">Jadwal bersifat indikatif; tenggat berbeda per kampus dan program. Cek kalender resmi sebelum mendaftar.</p></div>
+    <div class="ab-foot"><a href="https://study-uk.britishcouncil.org/moving-uk/cost-studying" target="_blank" rel="noopener"><span>Rujukan resmi:</span> British Council, Study UK ↗</a><a class="rd-btn rd-btn-primary" href="https://wa.me/6287762013051?text=Halo%20Tutory%2C%20saya%20ingin%20konsultasi%20kuliah%20di%20Eropa%3A%20Inggris%20Raya" target="_blank" rel="noopener" data-i18n="svc.cta"></a></div>
+  </div>
+  <div class="ab-ct" data-ct="malaysia" hidden>
+    <div class="ab-pn on" data-p="ringkasan"><div class="ab-two"><div class="ab-ph"><img src="assets/img/study/malaysia.jpg" alt="Menara Kembar Petronas di Kuala Lumpur" loading="lazy"></div><div><h3>Kuliah di Malaysia</h3><p class="tl">Pengalaman internasional, lebih dekat dan terjangkau.</p><p>Malaysia memiliki universitas negeri, universitas swasta, serta kampus cabang internasional dari negara seperti Australia dan Inggris Raya. Banyak program diajarkan dalam bahasa Inggris. Jalur persiapan, diploma, transfer, atau program kembaran (twinning) dapat menjadi alternatif untuk memperoleh pengalaman akademik internasional.</p></div></div>
+      <div class="ab-two mt"><div><h4>Kenapa kuliah di sini?</h4><ul class="ab-ul"><li>Biaya pendidikan dan kehidupan relatif terjangkau.</li><li>Dekat dengan Indonesia, budaya familiar, dan makanan halal mudah ditemukan.</li><li>Banyak program berbahasa Inggris dan kampus cabang internasional.</li><li>Program transfer, kembaran, atau gelar ganda pada institusi tertentu.</li></ul></div><div><h4>Sistem pendidikan</h4><table class="ab-tb"><thead><tr><th>Program</th><th>Durasi</th></tr></thead><tbody><tr><td>Program persiapan</td><td>1 tahun</td></tr><tr><td>Diploma</td><td>2–3 tahun</td></tr><tr><td>S1 (Sarjana)</td><td>3–4 tahun</td></tr><tr><td>S2 (Magister)</td><td>1–2 tahun</td></tr><tr><td>S3 (Doktor)</td><td>3–5 tahun</td></tr></tbody></table></div></div></div>
+    <div class="ab-pn" data-p="biaya"><div class="ab-two"><div><h4>Biaya kuliah</h4><table class="ab-tb"><thead><tr><th>Program</th><th>MYR / tahun</th></tr></thead><tbody><tr><td>S1 (Sarjana)</td><td>11.000–45.000</td></tr><tr><td>S2 (Magister)</td><td>20.000–47.000</td></tr></tbody></table><p class="nt">Biaya tergantung jenis institusi dan program; program klinis atau kampus cabang dapat lebih tinggi. Universitas swasta sering memiliki jadwal lebih fleksibel.</p></div>
+      <div><h4>Akomodasi &amp; biaya hidup</h4><div class="ab-big"><span>Estimasi biaya hidup total</span><b>MYR 1.500–2.500 / bulan</b></div><table class="ab-tb"><thead><tr><th>Kebutuhan</th><th>MYR / bulan</th></tr></thead><tbody><tr><td>Akomodasi universitas</td><td>200–700</td></tr><tr><td>Tempat tinggal bersama</td><td>450–1.400</td></tr><tr><td>Tempat tinggal pribadi</td><td>800–2.000+</td></tr><tr><td>Makanan</td><td>300–800</td></tr><tr><td>Transportasi</td><td>50–200</td></tr><tr><td>Listrik, air &amp; internet</td><td>150–300</td></tr><tr><td>Kebutuhan pribadi</td><td>200–500</td></tr></tbody></table><p class="nt">Perkiraan ini untuk gaya hidup mahasiswa yang hemat. Apartemen pribadi atau pusat Kuala Lumpur dapat membutuhkan anggaran lebih tinggi.</p><p class="nt">Angka per kebutuhan adalah perkiraan, bukan daftar biaya yang harus dijumlahkan seluruhnya.</p></div></div></div>
+    <div class="ab-pn" data-p="kampus"><h4>Contoh universitas terkemuka</h4><div class="ab-unis"><a class="ab-uni" href="https://www.um.edu.my" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/um.png" alt="Logo Universiti Malaya (UM)" loading="lazy"></span><b>Universiti Malaya (UM)</b><small>Kuala Lumpur</small><span>Kedokteran, Teknik, Bisnis</span></a><a class="ab-uni" href="https://www.upm.edu.my" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/upm.png" alt="Logo Universiti Putra Malaysia (UPM)" loading="lazy"></span><b>Universiti Putra Malaysia (UPM)</b><small>Serdang, Selangor</small><span>Pertanian, Lingkungan, Bioteknologi</span></a><a class="ab-uni" href="https://www.ukm.my" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/ukm.png" alt="Logo Universiti Kebangsaan Malaysia (UKM)" loading="lazy"></span><b>Universiti Kebangsaan Malaysia (UKM)</b><small>Bangi, Selangor</small><span>Kedokteran, Ilmu Sosial, Sains</span></a><a class="ab-uni" href="https://www.usm.my" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/usm.png" alt="Logo Universiti Sains Malaysia (USM)" loading="lazy"></span><b>Universiti Sains Malaysia (USM)</b><small>Penang</small><span>Sains, Farmasi, Teknik</span></a><a class="ab-uni" href="https://www.monash.edu.my" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/monash.png" alt="Logo Monash University Malaysia" loading="lazy"></span><b>Monash University Malaysia</b><small>Bandar Sunway, Selangor</small><span>Bisnis, Teknik, Farmasi, Teknologi Informasi</span></a><a class="ab-uni" href="https://www.nottingham.edu.my" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/nottingham.png" alt="Logo University of Nottingham Malaysia" loading="lazy"></span><b>University of Nottingham Malaysia</b><small>Semenyih, Selangor</small><span>Teknik, Bisnis, Biosains</span></a><a class="ab-uni" href="https://www.university.taylors.edu.my" target="_blank" rel="noopener"><span class="lg"><img src="assets/img/study/logos/taylors.png" alt="Logo Taylor&#x27;s University" loading="lazy"></span><b>Taylor's University</b><small>Subang Jaya, Selangor</small><span>Perhotelan, Bisnis, Seni Kuliner</span></a></div><p class="nt">Contoh kampus dan bidang studi yang dikenal, bukan peringkat atau daftar mitra Tutory. Nama dan logo milik masing-masing universitas. Klik kartu untuk membuka situs resminya.</p></div>
+    <div class="ab-pn" data-p="syarat"><div class="ab-big ie"><span><strong>Persyaratan umum IELTS Academic</strong>Skor keseluruhan dan minimum per bagian bergantung pada program.</span><b>5.0–6.5+</b></div><div class="ab-two mt"><div><h4>Syarat pendaftaran</h4><ul class="ab-ul"><li>Ijazah dan transkrip akademik.</li><li>Paspor dan bukti kemampuan bahasa Inggris.</li><li>Dokumen kesehatan dan pernyataan pribadi jika diminta.</li><li>Surat penawaran dan dokumen izin pelajar sesuai ketentuan.</li></ul></div><div><h4>Peluang beasiswa</h4><ul class="ab-ul"><li>Malaysia International Scholarship (MIS)</li><li>Malaysian Technical Cooperation Programme (MTCP)</li><li>LPDP sesuai ketentuan</li><li>Beasiswa prestasi universitas, termasuk Monash dan Taylor's</li></ul></div></div><p class="nt">Persyaratan, kelayakan beasiswa, dan jadwal harus dicek langsung. Penerimaan serta visa tidak dijamin.</p></div>
+    <div class="ab-pn" data-p="jadwal"><h4>Periode masuk kuliah</h4><table class="ab-tb"><thead><tr><th>Periode</th><th>Awal kuliah</th><th>Pendaftaran umumnya</th></tr></thead><tbody><tr><td>Awal tahun</td><td>Jan–Feb</td><td>Sep–Des sebelumnya</td></tr><tr><td>Tengah tahun</td><td>Apr–Jul</td><td>Jan–Mei</td></tr><tr><td>Utama</td><td>Sep–Okt</td><td>Apr–Ags</td></tr></tbody></table><p class="nt">Jadwal bersifat indikatif; tenggat berbeda per kampus dan program. Cek kalender resmi sebelum mendaftar.</p></div>
+    <div class="ab-foot"><a href="https://educationmalaysia.gov.my/blogs/cost-to-study-in-malaysia-what-to-prepare" target="_blank" rel="noopener"><span>Rujukan resmi:</span> Education Malaysia / EMGS ↗</a><a class="rd-btn rd-btn-primary" href="https://wa.me/6287762013051?text=Halo%20Tutory%2C%20saya%20ingin%20konsultasi%20kuliah%20di%20Malaysia" target="_blank" rel="noopener" data-i18n="svc.cta"></a></div>
+  </div>
+  </div>
+</div></section>
+
+<!-- ============ PERBANDINGAN ============ -->
+<section class="rd-section rd-soft ab-comp" id="banding"><div class="rd-container">
+  <div class="ab-hd"><h2>Pilih Sesuai Prioritas Anda</h2></div>
+  <div class="ab-strip"><button type="button" data-c="amerika-serikat"><i class="q0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c1 1 1 2 1 2.500h6c0-.500 0-1.500 1-2.500A6 6 0 0 0 12 3z"/></svg></i><span><b>Fleksibel &amp; inovatif</b><small>Amerika Serikat</small></span></button><button type="button" data-c="kanada"><i class="q1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg></i><span><b>Pengalaman industri</b><small>Kanada</small></span></button><button type="button" data-c="eropa"><i class="q2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></i><span><b>S2 lebih singkat</b><small>Inggris Raya</small></span></button><button type="button" data-c="malaysia"><i class="q3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></i><span><b>Biaya terjangkau</b><small>Malaysia</small></span></button><button type="button" data-c="australia"><i class="q4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.500 7-11.500A7 7 0 0 0 5 9.500C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></i><span><b>Praktis &amp; dekat</b><small>Australia</small></span></button></div>
+  <div class="ab-scroll"><table class="ab-cmp"><thead><tr><th>Negara</th><th>Durasi S1</th><th>Durasi S2</th><th>Periode masuk utama</th><th>Anggaran S1 / tahun</th><th>Anggaran S2 / tahun</th></tr></thead><tbody><tr><th><button type="button" data-c="australia">Australia</button></th><td>3–4 tahun</td><td>1–2 tahun</td><td>Feb–Mar</td><td>Rp484–865 jt</td><td>Rp506–975 jt</td></tr><tr><th><button type="button" data-c="amerika-serikat">Amerika Serikat</button></th><td>4 tahun</td><td>1–2 tahun</td><td>Ags–Sep</td><td>Rp568–1.568 jt</td><td>Rp568–1.485 jt</td></tr><tr><th><button type="button" data-c="kanada">Kanada</button></th><td>3–4 tahun</td><td>1–2 tahun</td><td>Sep</td><td>Rp777–861 jt</td><td>Rp564–648 jt</td></tr><tr><th><button type="button" data-c="eropa">Inggris Raya</button></th><td>3–4 tahun</td><td>1–2 tahun</td><td>Sep–Okt</td><td>Rp488–1.206 jt</td><td>Rp436–1.030 jt</td></tr><tr><th><button type="button" data-c="malaysia">Malaysia</button></th><td>3–4 tahun</td><td>1–2 tahun</td><td>Sep–Okt</td><td>Rp116–300 jt</td><td>Rp152–308 jt</td></tr></tbody></table></div>
+  <p class="nt">Anggaran adalah biaya kuliah + estimasi biaya hidup 12 bulan sebelum beasiswa, belum termasuk visa, penerbangan, deposit, dan biaya awal lainnya. Kanada memakai rata-rata biaya kuliah. Asumsi kurs: USD 16.500; CAD 12.000; GBP 22.000; MYR 4.000; AUD 11.000 rupiah. Estimasi dihimpun Desember 2026 dan bukan pengganti penawaran resmi universitas.</p>
+</div></section>
+
+<!-- ============ PERSIAPAN ============ -->
+<section class="rd-section sa-intro"><div class="rd-container"><div class="rd-head rv"><h2>Persiapan Matang di Setiap Tahap</h2>
+    <p>Persiapan studi ke luar negeri bukan hanya tentang mendapatkan skor IELTS yang memenuhi persyaratan. Mulai dari memilih universitas, mempersiapkan dokumen, mengajukan visa, hingga menemukan tempat tinggal, setiap tahapan membutuhkan perencanaan yang matang.</p>
+    <p>Melalui kerja sama langsung dengan IDP, lembaga pendidikan internasional yang telah berpengalaman dalam mendampingi pelajar melanjutkan pendidikan ke luar negeri, Tutory hadir untuk membantu Anda mempersiapkan perjalanan akademik dengan lebih terarah, mudah, dan percaya diri.</p></div></div></section>
+
+<!-- ============ VISA & AKOMODASI ============ -->
+<section class="rd-section sa-feats" id="visa"><div class="rd-container">
+    <div class="sa-feat rv">
+      <div class="sa-pic"><img src="assets/img/visa-passport.jpg" alt="Paspor Indonesia dan boarding pass di atas peta dunia" loading="lazy"></div>
+      <div class="sa-txt"><span class="rd-eyebrow">Pendampingan Pengajuan Visa Studi</span><h2>Persiapkan Visa Studi Anda dengan Lebih Percaya Diri</h2>
+        <p>Pengajuan visa merupakan salah satu tahapan penting dalam perjalanan studi ke luar negeri. Melalui kerja sama dengan IDP, kami membantu Anda mendapatkan pendampingan profesional dalam memahami persyaratan visa, mempersiapkan dokumen, mengetahui kebijakan imigrasi, serta menjalani proses pengajuan visa sesuai dengan ketentuan negara tujuan.</p>
+        <p>Dengan pendampingan yang tepat, Anda dapat mengurangi risiko kesalahan administratif dan mempersiapkan keberangkatan dengan lebih tenang.</p></div>
+    </div>
+    <div class="sa-feat rev rv">
+      <div class="sa-pic"><img src="assets/img/student-accommodation.jpg" alt="Gedung hunian mahasiswa" loading="lazy"></div>
+      <div class="sa-txt"><span class="rd-eyebrow">Pendampingan Akomodasi Mahasiswa</span><h2>Temukan Tempat Tinggal yang Tepat untuk Perjalanan Akademik Anda</h2>
+        <p>Memilih akomodasi yang nyaman, aman, dan sesuai dengan anggaran merupakan bagian penting dalam mempersiapkan kehidupan sebagai mahasiswa internasional.</p>
+        <p>Melalui jaringan dan kerja sama kami dengan IDP, Anda dapat memperoleh informasi mengenai berbagai pilihan akomodasi mahasiswa dengan mempertimbangkan lokasi universitas, akses transportasi, biaya hidup, fasilitas, keamanan, serta preferensi pribadi.</p>
+        <p>Kami ingin memastikan bahwa Anda tidak hanya siap secara akademik, tetapi juga siap menjalani kehidupan di lingkungan yang baru.</p></div>
+    </div>
+</div></section>
+
+<!-- ============ JADWAL PERSIAPAN ============ -->
+<section class="rd-section rd-soft sa-time"><div class="rd-container">
+  <div class="rd-head rv"><span class="rd-eyebrow">Jadwal Persiapan Studi ke Luar Negeri</span><h2>Mulai Lebih Awal, Persiapkan Masa Depan dengan Lebih Matang</h2>
+    <p>Persiapan studi ke luar negeri idealnya dimulai 12–18 bulan sebelum periode masuk universitas. Dengan perencanaan yang matang, Anda memiliki waktu yang cukup untuk memenuhi berbagai persyaratan akademik dan administratif.</p></div>
+  <ol class="sa-steps">
+        <li class="rv"><i>1</i><b>12–18 bulan</b><small>sebelum keberangkatan</small><p>Menentukan negara tujuan, universitas, program studi, anggaran, dan peluang beasiswa.</p></li>
+        <li class="rv"><i>2</i><b>9–12 bulan</b><small>sebelum keberangkatan</small><p>Mempersiapkan IELTS, dokumen akademik, pernyataan pribadi, serta persyaratan pendaftaran.</p></li>
+        <li class="rv"><i>3</i><b>6–9 bulan</b><small>sebelum keberangkatan</small><p>Mengajukan pendaftaran universitas dan beasiswa sesuai jadwal masing-masing institusi.</p></li>
+        <li class="rv"><i>4</i><b>3–6 bulan</b><small>sebelum keberangkatan</small><p>Mempersiapkan penerimaan universitas, pembiayaan pendidikan, pengajuan visa, dan pilihan akomodasi.</p></li>
+        <li class="rv"><i>5</i><b>1–3 bulan</b><small>sebelum keberangkatan</small><p>Menyelesaikan persiapan perjalanan dan kebutuhan sebelum memulai kehidupan sebagai mahasiswa internasional.</p></li>
+  </ol>
+</div></section>
+
+<!-- ============ LAYANAN ============ -->
+<section class="rd-section ab-serv"><div class="rd-container"><div class="ab-deals">
+  <div class="ab-blue"><h2>Siapkan Studi Anda Bersama Tutory</h2><p>Informasi universitas, program studi, dan pendaftaran.</p><a class="rd-btn ab-white" href="https://wa.me/6287762013051?text=Halo%20Tutory%2C%20saya%20ingin%20konsultasi%20rencana%20studi%20ke%20luar%20negeri" target="_blank" rel="noopener" data-i18n="svc.cta"></a>
+    <svg class="gl" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92"/><path d="M8 100h184M100 8c50 45 50 139 0 184M100 8c-50 45-50 139 0 184M22 54h156M22 146h156"/></svg><svg class="ab-plane" viewBox="0 0 150 60" aria-hidden="true"><path class="d" d="M4 52c14-26 34-30 46-14s24 12 44-8"/><path d="M98 30l44-24-16 42-11-13zM115 35l27-29M115 35l-2 14 7-8"/></svg></div>
+  <a class="ab-sv" href="programs-ielts.html"><span class="im"><img src="assets/img/tiles/ielts.jpg" alt="" loading="lazy"></span><b>Persiapan IELTS</b><span class="tx">Persiapan kemampuan bahasa Inggris dan IELTS Academic.</span><span class="mr">Lihat Detail<span aria-hidden="true"> →</span></span></a><a class="ab-sv" href="programs-scholarship-prep.html"><span class="im"><img src="assets/img/tiles/scholar.jpg" alt="" loading="lazy"></span><b>Persiapan Beasiswa</b><span class="tx">Strategi dan persiapan dokumen beasiswa.</span><span class="mr">Lihat Detail<span aria-hidden="true"> →</span></span></a><button type="button" class="ab-sv" data-to="visa"><span class="im"><img src="assets/img/visa-passport.jpg" alt="" loading="lazy"></span><b>Visa &amp; Akomodasi</b><span class="tx">Informasi persyaratan visa, pilihan tempat tinggal, dan persiapan keberangkatan.</span><span class="mr">Lihat Detail<span aria-hidden="true"> →</span></span></button>
+</div></div></section>
+
+<!-- ============ TUTORY & IDP ============ -->
+<section class="rd-section sa-why"><div class="rd-container">
+  <div class="sa-whybox rv">
+    <div class="sa-logos"><img src="assets/img/tutory-logo.png" alt="Tutory English"><span>+</span><img class="idp" src="assets/img/idp-logo.png" alt="IDP"></div>
+    <div><h2>Kenapa Tutory &amp; IDP?</h2>
+      <p>Melalui kolaborasi dengan IDP, Tutory berkomitmen untuk memberikan akses terhadap layanan persiapan studi ke luar negeri yang lebih terintegrasi. Mulai dari persiapan kemampuan bahasa Inggris, IELTS, informasi pendidikan internasional, hingga persiapan keberangkatan.</p>
+      <p>Kami percaya bahwa setiap impian pendidikan layak mendapatkan persiapan dan pendampingan yang tepat.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section-soft">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Testimoni</span>
+      <h2>Apa Kata Mereka</h2>
+      <p>Lebih dari 500 siswa telah belajar bersama Tutory English. Ini cerita sebagian dari mereka.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="testi-card">
+        <div class="testi-quote-mark">&ldquo;</div>
+        <p class="quote">The class was very helpful and enjoyable. The explanations were always clear and easy to understand, and the materials were well-prepared and highly relevant. I really appreciated how everything was taught step by step with clear theoretical explanations, while also being practical and easy to apply. Overall, it was a great learning experience.</p>
+        <p class="testi-name">Arundina Wijaya</p>
+        <p class="testi-role">Kelas Privat · 10 Jam</p>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote-mark">&ldquo;</div>
+        <p class="quote">The experience in the class was helpful. The teacher explained things clearly. It was a good experience to learn useful strategies for the upcoming IELTS examination.</p>
+        <p class="testi-name">Olivia Malau</p>
+        <p class="testi-role">Kelas Writing &amp; Speaking, Kelas Tata Bahasa</p>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote-mark">&ldquo;</div>
+        <p class="quote">The class with Adila was fun, she delivers the materials very clear. She's able to notice my weakness and give a good feedback to improve my skills.</p>
+        <p class="testi-name">Safaat Nugraha</p>
+        <p class="testi-role">Kelas Privat · 20 Jam</p>
+      </div>
+    </div>
+    <p class="muted" style="text-align:center;font-size:13px;margin-top:18px;">Testimoni di atas berasal dari murid kelas terkait di Tutory English.</p>
+  </div>
+</section>
+
+<!-- ============ TANYA JAWAB ============ -->
+<section class="rd-section ab-faq"><div class="rd-container"><div class="rd-head"><h2>Informasi Penting Sebelum Mendaftar</h2></div>
+  <details><summary>Apakah harus memiliki IELTS?</summary><p>Sebagian besar universitas meminta bukti kemampuan bahasa Inggris; beberapa menerima TOEFL, PTE Academic, atau pengecualian tertentu. Cek syarat resmi program.</p></details><details><summary>Apakah wajib mendapatkan beasiswa terlebih dahulu?</summary><p>Tidak. Studi dapat dibiayai secara pribadi, oleh sponsor, atau dengan beasiswa. Urutan dokumen berbeda untuk setiap skema pendanaan.</p></details><details><summary>Apakah mahasiswa internasional bisa bekerja?</summary><p>Bisa pada kondisi tertentu, tergantung visa, negara, dan program. Jangan menjadikan pendapatan kerja sebagai satu-satunya rencana pembiayaan.</p></details><details><summary>Apakah konsultasi menjamin visa atau penerimaan?</summary><p>Tidak. Keputusan penerimaan merupakan kewenangan universitas dan keputusan visa merupakan kewenangan otoritas terkait.</p></details>
+</div></section>
+
+<!-- ============ CTA ============ -->
+<section class="rd-section sa-end"><div class="rd-container"><div class="rd-cta">
+  <h2>Perjalanan Anda dimulai di sini. Mari ambil langkah berikutnya bersama.</h2>
+  <p>Konsultasikan rencana studi ke luar negeri Anda bersama Tutory.</p>
+  <div class="rd-hero-cta"><a class="rd-btn rd-btn-yellow" href="https://wa.me/6287762013051?text=Halo%20Tutory%2C%20saya%20ingin%20tanya%20layanan%20Persiapan%20Visa%20%2B%20Akomodasi" target="_blank" rel="noopener" data-i18n="svc.cta"></a></div>
+  <p class="sa-note" data-i18n="svc.note"></p>
+</div></div></section>
+
+<!-- ============ FOOTER ============ -->
+<div id="rd-footer"></div>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/i18n-pages.js"></script>
+<script src="assets/data/harga.js"></script>
+<script src="assets/data/artikel.js"></script>
+<script src="assets/data/event.js"></script>
+<script src="assets/js/konten.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script>(function(){var d=document,$=function(s){return [].slice.call(d.querySelectorAll(s))},C=d.getElementById('abC'),L=d.getElementById('abL'),want='biaya';
+function to(id){var e=d.getElementById(id);if(!e)return;var y=e.getBoundingClientRect().top+window.pageYOffset-96;window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function on(sel,k,v){$(sel).forEach(function(b){var o=b.getAttribute(k)===v;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)})}
+function res(){var r=C.value+'-'+L.value;$('.ab-res').forEach(function(e){e.hidden=e.getAttribute('data-r')!==r})}
+function country(c){on('.ab-ctabs button','data-c',c);on('.ab-card','data-c',c);$('.ab-ct').forEach(function(e){e.hidden=e.getAttribute('data-ct')!==c});C.value=c;res();show('.ab-ctabs')}
+function show(s){var r=d.querySelector(s),b=r.querySelector('.on');if(b)r.scrollLeft=b.offsetLeft-r.offsetLeft-20}
+function tab(t){on('.ab-ptabs button','data-tab',t);$('.ab-pn').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-p')===t)});show('.ab-ptabs')}
+$('.ab-ftabs button').forEach(function(b){b.onclick=function(){want=b.getAttribute('data-tab');on('.ab-ftabs button','data-tab',want)}});
+$('.ab-ctabs button').forEach(function(b){b.onclick=function(){country(b.getAttribute('data-c'))}});
+$('.ab-ptabs button').forEach(function(b){b.onclick=function(){tab(b.getAttribute('data-tab'))}});
+$('.ab-card,.ab-strip button,.ab-cmp button').forEach(function(b){b.onclick=function(){country(b.getAttribute('data-c'));tab('ringkasan');to('detail')}});
+$('[data-to]').forEach(function(b){b.onclick=function(){to(b.getAttribute('data-to'))}});
+C.onchange=L.onchange=res;d.getElementById('abGo').onclick=function(){country(C.value);tab(want);to('detail')};
+var h=location.hash.slice(1),ok=$('.ab-ct').some(function(e){return e.getAttribute('data-ct')===h});country(ok?h:C.options[0].value);tab('ringkasan');on('.ab-ftabs button','data-tab',want);if(ok)setTimeout(function(){to('detail')},300)})();</script>
+<script src="assets/js/motion.js"></script>
+<script>(function(){var r=document.querySelectorAll(".rv");if("IntersectionObserver"in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target);}});},{threshold:.1});r.forEach(function(x){o.observe(x);});}else r.forEach(function(x){x.classList.add("in");});})();</script>
+</body>
+</html>

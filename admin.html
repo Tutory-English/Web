@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — Tutory English</title>
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/redesign.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="rd adm">
+<header class="ad-top"><div class="ad-w"><b>Admin Tutory</b><span class="ad-r" id="akun" hidden><span id="siapa"></span><a href="index.html" target="_blank">Buka website</a><button type="button" class="ad-b s" id="keluar">Keluar</button></span></div></header>
+<main class="ad-w ad-login" id="masuk"></main>
+<main class="ad-w" id="ruang" hidden>
+  <div class="ad-tabs" role="tablist" aria-label="Bagian admin">
+    <button type="button" role="tab" id="t-harga" aria-controls="p-harga">Harga</button>
+    <button type="button" role="tab" id="t-artikel" aria-controls="p-artikel">Artikel</button>
+    <button type="button" role="tab" id="t-event" aria-controls="p-event">Pop-up event</button>
+    <button type="button" role="tab" id="t-lihat" aria-controls="p-lihat">Pratinjau website</button>
+    <button type="button" role="tab" id="t-atur" aria-controls="p-atur">Akun</button>
+  </div>
+  <section role="tabpanel" id="p-harga" aria-labelledby="t-harga"></section>
+  <section role="tabpanel" id="p-artikel" aria-labelledby="t-artikel" hidden></section>
+  <section role="tabpanel" id="p-event" aria-labelledby="t-event" hidden></section>
+  <section role="tabpanel" id="p-lihat" aria-labelledby="t-lihat" hidden></section>
+  <section role="tabpanel" id="p-atur" aria-labelledby="t-atur" hidden></section>
+</main>
+<div class="ad-bar" id="bar" hidden><div class="ad-w"><p id="stat" role="status">Belum ada perubahan.</p><button type="button" class="ad-b" id="pratinjau">Lihat di website</button><button type="button" class="ad-b" id="unduh">Unduh file</button><button type="button" class="ad-b y" id="terbit">Terbitkan</button></div></div>
+<script src="assets/data/harga.js"></script>
+<script src="assets/data/artikel.js"></script>
+<script src="assets/data/event.js"></script>
+<script src="assets/js/konten.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
