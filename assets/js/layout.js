@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var WA = 'https://wa.me/6287762013051?text=Halo%20kak%2C%20saya%20mau%20konsultasi%20program%20IELTS%20di%20Tutory%20English';
-  var REG = 'https://tutory-team-system-2.vercel.app/registration';
+  var REG = 'https://www.tutoryportal.com/registration.html';
   var EMAIL = 'business@tutory-english.com';
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (page === '' || page === 'index-new.html') page = 'index.html';

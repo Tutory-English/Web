@@ -39,7 +39,7 @@ function meta(url, title, desc, img, type) {
 // ---------- 2. Header dan footer blog diambil dari about.html supaya selalu sama ----------
 const about = fs.readFileSync(path.join(ROOT, "about.html"), "utf8");
 const abs = s => s.replace(/(href|src)="(?!https?:|\/|#|mailto:)([^"]+)"/g, (m, a, u) => `${a}="/${u === "index.html" ? "" : u.replace(/^index\.html#/, "#")}"`).replace(/ class="active"/g, "");
-const header = abs(about.match(/<header class="site-header">[\s\S]*?<\/header>/)[0]).replace('<a href="/blog/">', '<a href="/blog/" class="active">').replace(/https:\/\/tutory-english\.github\.io\/RegistrationForm\//g, "https://tutory-team-system-2.vercel.app/registration");
+const header = abs(about.match(/<header class="site-header">[\s\S]*?<\/header>/)[0]).replace('<a href="/blog/">', '<a href="/blog/" class="active">').replace(/https:\/\/tutory-english\.github\.io\/RegistrationForm\//g, "https://www.tutoryportal.com/registration.html");
 const footer = abs(about.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0]);
 const shell = (head, body) => `<!DOCTYPE html>
 <html lang="id">
